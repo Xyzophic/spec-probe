@@ -1,0 +1,10 @@
+{
+  "name": "Annual volume discount",
+  "bits": 32,
+  "inputs": ["seats", "months", "base"],
+  "requires": "seats >= 1 and months >= 1 and base <= 15",
+  "before": "base",
+  "after": "base + (5 if seats >= 19 and months >= 12 else 0)",
+  "ensures": "result <= 20",
+  "change": "after == before + (5 if seats >= 20 and months >= 12 else 0)"
+}

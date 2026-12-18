@@ -1,0 +1,10 @@
+{
+  "name": "Relaxed cap guarantee",
+  "bits": 32,
+  "inputs": ["value", "cap"],
+  "before": "min(value, cap)",
+  "after": "min(value, cap)",
+  "prior_ensures": "result == min(value, cap)",
+  "ensures": "result <= cap",
+  "change": "after == before"
+}
