@@ -1,0 +1,42 @@
+-- The grammar in the Rattle reference front end reads the file and parses its body.
+from Rattle.syntax.specs.Ast use Ast, Sort
+use Rattle.syntax.specs.Grammar as Grammar
+from Rattle.syntax.types use Lt
+from RattleReference.Prelude.Lists use spells
+from std.Bool use false, true
+from std.Option use Option, none, some
+from specprobe.Bytes use source
+
+pub data Input : Type 0 where
+  lhs rhs : Input
+
+pub data Program : Type 0 where
+  select : Input → Input → Input → Input → Program
+
+abbrev variable : Ast Sort.expr → Option Input
+variable (Ast.named (Ast.plain_path (Ast.cons (Ast.plain_segment word Ast.nil) Ast.nil))) =
+    elim (spells "left" word) [
+      | true ↦ some lhs
+      | false ↦ elim (spells "right" word) [ true ↦ some rhs | false ↦ none ]
+    ]
+variable _ = none
+
+abbrev select_inputs : Option Input → Option Input → Option Input → Option Input → Option Program
+select_inputs (some a) (some b) (some consequent) (some alternative) = some (select a b consequent alternative)
+select_inputs _ _ _ _ = none
+
+abbrev decode : Ast (Sort.many Sort.statement) → Option Program
+decode (Ast.cons (Ast.evaluate
+    (Ast.if_else (Ast.binary a Lt b)
+      (Ast.cons (Ast.evaluate consequent false) Ast.nil)
+      (Ast.some (Ast.block (Ast.cons (Ast.evaluate alternative false) Ast.nil))))
+    false) Ast.nil) =
+    select_inputs (variable a) (variable b) (variable consequent) (variable alternative)
+decode _ = none
+
+abbrev pub program : Option Program
+program = elim (Grammar.file source) [
+  | some (Ast.cons (Ast.declared _ _ _ (Ast.function_item _ _ _ _ _ _ _ (some body))) Ast.nil) ↦
+      elim (Grammar.body body) [ some statements ↦ decode statements | none ↦ none ]
+  | _ ↦ none
+]

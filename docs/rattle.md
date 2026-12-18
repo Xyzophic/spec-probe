@@ -21,7 +21,11 @@ The reader accepts a single top-level function of the chosen name with an explic
 
 Use simple source files. The reader does not implement the full Rattle grammar, name resolution, macro expansion, build configuration or type checking. It rejects quoted strings and lifetimes anywhere in a file, preconditions on the chosen function, extra contracts and unknown helpers. Only the pinned `specs.larger x y` is modeled. The scanner is suitable for demonstrations with reviewed inputs. Use the upstream compiler to establish that a source file is valid.
 
-## Optional native preflight and build
+## Native check of Spec Probe’s own max
+
+The [native proof runner](../prove.py) checks the original bytes of [exact.rt](../demo/exact.rt) with the upstream reference front end. It verifies the postcondition and a successful execution for every input pair. See [native proof details](../native/README.md) for the exact claim, version and reproduction commands. The finite reader remains independent. Its JSON field `native_proof_checked` describes that invocation alone.
+
+## Optional Bazel build of the upstream example
 
 Rattle is a research preview. Read its [setup instructions](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#building-from-source) and [trust model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) before use. A native build requires a trusted checkout, suitable x86-64 Linux hardware, Bazelisk installed as bazel, and a bootstrapped compiler. The setup can download dependencies and execute checkout code.
 
@@ -32,4 +36,4 @@ python3 native_check.py --checkout "$RATTLE" --build
 
 Preflight checks selected paths and Bazel availability only. It does not certify readiness or pin the entire checkout. The second command explicitly invokes the upstream library build, equivalent to running `bazel build //tests/programs/separate/a:a` from the checkout's `rattle/` subdirectory. The command reports unavailable prerequisites with exit code 2 and build failures with code 1.
 
-The native runner was tested with temporary files and a simulated build process. No native compiler or AnTT proof ran during the recorded finite comparison. Even a successful upstream build would cover the upstream target, not the independent examples here.
+The Bazel wrapper has offline tests with a simulated build process. The recorded native proof uses `prove.py` and a separate AnTT project. The upstream Bazel target has no role in that verdict.

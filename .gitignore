@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 rerun/
 rerun-*/
+rerun-*.json
 .coverage
 .pytest_cache/
 .DS_Store

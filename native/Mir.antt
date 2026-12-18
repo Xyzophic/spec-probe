@@ -1,0 +1,48 @@
+-- The fixed, independent target of the lowering theorem. Numbered locals
+-- and storage are exactly as emitted by the reference front end.
+from RattleLanguage.Syntax use
+    Function, assign, binary, block, bool, cond, copy, deref, exit, int, load, lt,
+    non_null, operand, raw_pointer, return, skip, store, type_term, u8, u32, unit,
+    usize, with_storage, ◌⨾◌
+from std.List use [], ◌∷◌
+
+abbrev pub max_function : Function
+max_function = record {
+  generics = record { parameter_count = 0; terms = [ type_term (int u8), type_term bool ] };
+  parameters = [ int u8, int u8 ];
+  result = int u8;
+  variables = [
+      int u8, non_null, non_null, int u8, int u8, non_null, int u8, int u8,
+      bool, int u8, int u8, non_null, non_null, usize, int u32, unit,
+      raw_pointer, non_null, non_null
+  ];
+  body =
+      block (
+        with_storage 4 (int u8) (
+          with_storage 3 (int u8) (
+            store (deref (copy 3) (int u8)) (copy 0)
+            ⨾ store (deref (copy 4) (int u8)) (copy 1)
+            ⨾ block (
+              block (
+                with_storage 7 (int u8) (
+                  assign 6 (load (deref (copy 4) (int u8)))
+                  ⨾ store (deref (copy 7) (int u8)) (copy 6)
+                  ⨾ assign 8 (load (deref (copy 3) (int u8)))
+                  ⨾ assign 9 (load (deref (copy 7) (int u8)))
+                  ⨾ assign 10 (binary lt (int u8) (copy 9) (copy 8))
+                  ⨾ skip)
+                ⨾ cond (copy 10) skip (exit 0 ⨾ skip)
+                ⨾ assign 11 (load (deref (copy 3) (int u8)))
+                ⨾ assign 5 (operand (copy 11))
+                ⨾ exit 1
+                ⨾ skip)
+              ⨾ assign 12 (load (deref (copy 4) (int u8)))
+              ⨾ assign 5 (operand (copy 12))
+              ⨾ skip)
+            ⨾ skip)
+          ⨾ skip)
+        ⨾ assign 2 (operand (copy 5))
+        ⨾ skip)
+      ⨾ return (copy 2)
+      ⨾ skip;
+}

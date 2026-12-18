@@ -1,0 +1,19 @@
+-- Both predicates come from the ensures clauses in the two Rattle demos.
+from Prim.Native.Nat use max, ℕ, ◌<◌
+from specprobe.Contracts use exact, loose
+from std.Logic use ◌↔◌
+from std.Path use ◌≡◌
+
+-- One witness for the reviewer.
+pub outlier : (loose 3 5 255) × (¬ (exact 3 5 255))
+outlier = grind_qf
+
+-- The repair admits every correct answer and rules out all other answers.
+pub repair : (x y z : ℕ) → (exact x y z) ↔ (z ≡ max x y)
+repair x y z = grind_qf
+
+-- Precisely which inputs leave room for a wrong byte? On this entire
+-- region, the same wrong result (255) witnesses the missing constraint.
+pub gap : (x y : ℕ) → ((x < 255) × (y < 255)) ↔
+    ((z : ℕ) × (z < 256) × loose x y z × (¬ (exact x y z)))
+gap x y = (λ h. (255, omega, omega, omega), λ h. grind_qf)
