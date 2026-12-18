@@ -1,0 +1,83 @@
+{
+  "study": "Simulated review pilot",
+  "human_reviewers": 0,
+  "simulated_reviewers": 2,
+  "setup": "Two isolated runs of the same assistant model reviewed one packet each. Both submitted decisions before the answer key was opened for scoring.",
+  "interpretation": "Both runs answered every item correctly in both conditions. These synthetic results do not establish whether the questions help people review rules.",
+  "cases_sha256": "6cc783feda46b606de1d75f3a9f6535443980cc523948774525b2347a14b0f63",
+  "key_sha256": "e9878bbee966d86685dd16ec6745ac45c2fceae90348304391ad7ad3933832f6",
+  "packet_format": "UTF-8 stdout of python3 review_study.py FORM including the final LF",
+  "item_order": "bafcehdg",
+  "forms": {
+    "A": {
+      "packet_sha256": "80186974a2e1cba3d81cf8a6f0e30b3e4daaa383ac5d103025351d27eb69330e",
+      "assisted_items": "bfhg",
+      "answers": [
+        "keep",
+        "change",
+        "change",
+        "keep",
+        "keep",
+        "change",
+        "change",
+        "keep"
+      ],
+      "scores": {
+        "plain": {
+          "correct": 4,
+          "total": 4,
+          "missed_changes": 0,
+          "unnecessary_changes": 0
+        },
+        "assisted": {
+          "correct": 4,
+          "total": 4,
+          "missed_changes": 0,
+          "unnecessary_changes": 0
+        }
+      }
+    },
+    "B": {
+      "packet_sha256": "fbf0f3888e03084a763796dfdd33b4419374639c0b9a0cfbb898f7d2e7b7688d",
+      "assisted_items": "aced",
+      "answers": [
+        "keep",
+        "change",
+        "change",
+        "keep",
+        "keep",
+        "change",
+        "change",
+        "keep"
+      ],
+      "scores": {
+        "plain": {
+          "correct": 4,
+          "total": 4,
+          "missed_changes": 0,
+          "unnecessary_changes": 0
+        },
+        "assisted": {
+          "correct": 4,
+          "total": 4,
+          "missed_changes": 0,
+          "unnecessary_changes": 0
+        }
+      }
+    }
+  },
+  "pooled_scores": {
+    "plain": {
+      "correct": 8,
+      "total": 8,
+      "missed_changes": 0,
+      "unnecessary_changes": 0
+    },
+    "assisted": {
+      "correct": 8,
+      "total": 8,
+      "missed_changes": 0,
+      "unnecessary_changes": 0
+    }
+  }
+}

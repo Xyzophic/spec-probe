@@ -2,13 +2,27 @@
 
 **What can a program get away with while still obeying its specification?**
 
-A rule for `max(3, 5)` might require the answer to be at least as large as both inputs. With an unsigned byte as the return type, even 255 qualifies. Spec Probe shows the extra choices and asks whether you want to allow them.
+Two averaging functions can both obey the rule “stay between the inputs” and still disagree half the time. For 254 and 255, one returns 254 and the other 255. Should both answers be legal?
 
-This independent experiment turns small [Rattle](https://github.com/anthropics/rattle) functions into questions for their authors. It infers a rule describing the current behavior, compares it with the written contract and asks about disagreements and boundaries. A reviewer supplies the intended answers. An optional native check links the prediction to Rattle’s reference machine.
+Spec Probe finds concrete questions like this for reviewers. It works with small [Rattle](https://github.com/anthropics/rattle) functions, trusted standalone Rust functions and raw output tables from other languages. It compares behavior with a proposed rule, shows disagreements and lets a reviewer turn a decision into a repeatable check.
 
-## Try discovery
+## Compare two Rust implementations
 
-Run from the repository root with Python 3.10 or newer. The examples work offline with the standard library.
+This example compiles and runs the [bundled functions](evaluation/portable/rounding.rs). Use `--rustc` only with trusted files and tools. Both run with your privileges.
+
+```sh
+python3 scan.py evaluation/portable/rounding.rs --rustc rustc \
+  --function lower --against upper \
+  --rule 'ensures { ((x ≤ result) × (result ≤ y)) ⊎ ((y ≤ result) × (result ≤ x)) }'
+```
+
+Both implementations satisfy this rule on all 65,536 input pairs. They differ on the 32,768 pairs with an odd sum. Add `--expect 254 255 254` to require rounding down on that example. The comparison now exits 1 because the second implementation rounds up.
+
+[Week 4 results and reproduction](docs/portable.md) · [Nine upstream examples](results/portable.json) · [Blind review pilot](docs/review.md)
+
+## Try Rattle discovery
+
+Run from the repository root with Python 3.10 or newer. The following examples work offline with the standard library.
 
 ```sh
 python3 discover.py evaluation/cases/case04.rt
@@ -62,17 +76,18 @@ python3 spec_probe.py --test
 python3 -m unittest discover -s tests
 python3 run_suite.py
 python3 run_discovery.py
+python3 run_portable.py
 ```
 
-The 12 discovery cases check behavior inferred from code against independently prepared output hashes and counts. The separate 20 exercises include conflicting rules, missing constraints and changes to existing behavior. Each has a reference policy and a human review question written in advance. A separate NumPy implementation can cross-check the finite model with `python3 run_suite.py --cross-check`.
+The portable replay checks saved expressions against output hashes. The 12 discovery cases check behavior inferred from code against independently prepared output hashes and counts. The separate 20 exercises include conflicting rules, missing constraints and changes to existing behavior. Each has a reference policy and a human review question written in advance. A separate NumPy implementation can cross-check the finite model with `python3 run_suite.py --cross-check`.
 
 [Benchmark guide](docs/benchmark.md) · [Case report](docs/Week-One-Results.pdf) · [All 20 cases](examples.json) · [Results](results/summary.csv)
 
 ## Current limits
 
-Both commands model two unsigned byte parameters and one unsigned byte result. `rattle_probe.py` compares clauses on explicitly total functions. `discover.py` reads one small function with optional `ensures` and up to two nested conditionals. It can propose a rule even when none is written. The finite model cannot establish termination, effects or human intent.
+The input domain is two unsigned bytes, with one output byte. Rust Boolean results are encoded as 0 or 1. `scan.py` observes each input once and assumes deterministic, independent calls. `rattle_probe.py` compares clauses on explicitly total functions. `discover.py` reads one small function with optional `ensures` and up to two nested conditionals. It can propose a rule even when none is written. The finite model cannot establish termination, effects or human intent.
 
-With [AnTT built](native/README.md), add `--native "$RATTLE"` to a discovery command. Both kernels check a possible reference machine execution returning the prediction for each input. This leaves other executions and the production compiler outside the claim. For the original 20 exercises the native check covers all allowed results at one selected input per draft and reference. The full counts come from the Python model.
+With [AnTT built](native/README.md), add `--native "$RATTLE"` to a `discover.py` command. Both kernels check a possible reference machine execution returning the prediction for each input. This leaves other executions and the production compiler outside the claim. For the original 20 exercises the native check covers all allowed results at one selected input per draft and reference. The full counts come from the Python model.
 
 ## Contributing an example
 

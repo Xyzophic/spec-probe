@@ -1,0 +1,99 @@
+{
+  "input_pairs": 65536,
+  "outputs_sha256": "0641283da97520ec1d10e5a2b3b80d7749e43d546c928a30a0489ab925c81532",
+  "counts": {
+    "unconstrained": 0,
+    "ambiguous": 0,
+    "impossible": 0,
+    "violations": 0
+  },
+  "status": "exact",
+  "inferred": "ensures { ((home < 255) × (result ≡ home)) ⊎ ((255 ≤ home) × (((class ≡ 16) × (result ≡ 31)) ⊎ (((class < 16) ⊎ (16 < class)) × (result ≡ 0)))) }",
+  "review": [
+    {
+      "kind": "confirm",
+      "samples": [
+        {
+          "inputs": [
+            0,
+            0
+          ],
+          "observed": 0
+        },
+        {
+          "inputs": [
+            1,
+            0
+          ],
+          "observed": 1
+        }
+      ]
+    }
+  ],
+  "valid_simple_policies": [],
+  "function": "register",
+  "parameters": [
+    "home",
+    "class"
+  ],
+  "source_sha256": "78c66566c10fa6aabc0bc696e354553b65c7950e726dddeae6fcb7b258165bc8",
+  "explicit_total": true,
+  "declared": "ensures { ((home < 255) × (result ≡ home)) ⊎ ((home ≡ 255) × (((class ≡ 16) × (result ≡ 31)) ⊎ (((class < 16) ⊎ (16 < class)) × (result ≡ 0)))) }",
+  "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+  "boundaries": [
+    {
+      "inputs": [
+        255,
+        1
+      ],
+      "observed": 0,
+      "alternative": 255,
+      "alternative_allowed": false
+    },
+    {
+      "inputs": [
+        255,
+        16
+      ],
+      "observed": 31,
+      "alternative": 0,
+      "alternative_allowed": false
+    }
+  ],
+  "expectations": [],
+  "native": {
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "source_sha256": "78c66566c10fa6aabc0bc696e354553b65c7950e726dddeae6fcb7b258165bc8",
+    "prediction_sha256": "b1c1328d2573b2311572520feeb9d41638010e408a5aff564f5a2b59c172c3e6",
+    "generated_module_sha256": {
+      "Bytes": "843691188352e3972ae0c69b9e1468b790180516a2a052123f410db464f68743",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "7d83447d9f05327d3a29386a94758035f48fddb8e34c657c55737369bfff44e4",
+      "Prediction": "b1c1328d2573b2311572520feeb9d41638010e408a5aff564f5a2b59c172c3e6",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "statement_hashes": {
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb",
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.conforms": "b8562fec60345299e372c63f596910abe49097c7d16994514797111717ace4db"
+    },
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "axioms": [],
+    "input_pairs": 65536,
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "all_executions_proved": false,
+    "production_compiler_run": false,
+    "wrong_prediction": "TypeMismatch in b0"
+  }
+}

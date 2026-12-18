@@ -15,14 +15,22 @@ CHOICES = ("x", "y", "min(x, y)", "max(x, y)", "0", "1", "255")
 def analyze(outputs, numbers, clause):
     candidate = infer(outputs, numbers)
     learned = "ensures { " + formula(candidate) + " }"
-    replay = parse(learned)
-    allowed = parse(clause) if clause else lambda x, y: ALL
+    return candidate, compare(outputs, clause, learned, parse(learned))
+
+
+def compare(outputs, clause, learned, replay):
+    """Replay a candidate relation, then compare outputs with the independent rule."""
+    if not isinstance(outputs, bytes) or len(outputs) != SIZE:
+        raise ValueError("Expected one byte per input pair")
+    if (learned is None) != (replay is None):
+        raise ValueError("An inferred rule must have a replay function")
+    allowed = parse(clause) if clause is not None else lambda x, y: ALL
     counts = dict(unconstrained=0, ambiguous=0, impossible=0, violations=0)
     alternatives = set(range(len(CHOICES)))
     evidence = {}
     for i, (x, y) in enumerate(pairs()):
         z = outputs[i]
-        if replay(x, y) != 1 << z:
+        if replay is not None and replay(x, y) != 1 << z:
             raise ValueError(f"Inferred clause failed to reproduce the body at {(x, y)}")
         mask = allowed(x, y)
         n = mask.bit_count()
@@ -82,7 +90,7 @@ def analyze(outputs, numbers, clause):
         status = "flexible"
     else:
         status = "exact"
-    return candidate, dict(
+    return dict(
         input_pairs=SIZE, outputs_sha256=sha256(outputs).hexdigest(), counts=counts,
         status=status, inferred=learned, review=questions,
         valid_simple_policies=[CHOICES[k] for k in sorted(alternatives)],

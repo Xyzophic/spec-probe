@@ -1,0 +1,50 @@
+[
+  {
+    "id": "a",
+    "brief": "A grocery store offers free delivery on orders of $35 or more. Smaller orders pay the usual fee. Both inputs are in whole dollars.",
+    "rule": "Return zero if the order total exceeds 35. Otherwise return the fee.",
+    "source": "fn delivery(total: u8, fee: u8) -> u8\nensures { ((35 < total) × (result ≡ 0)) ⊎ ((total ≤ 35) × (result ≡ fee)) }\n{\n    if total > 35 { 0 } else { fee }\n}\n"
+  },
+  {
+    "id": "b",
+    "brief": "A shared playlist needs a cover photo. The two editors each nominate a photo by ID. Either nomination is acceptable, and zero is a valid ID.",
+    "rule": "The returned ID must equal the first nomination or the second nomination.",
+    "source": "fn cover(first: u8, second: u8) -> u8\nensures { (result ≡ first) ⊎ (result ≡ second) }\n{\n    if first < second { first } else { second }\n}\n"
+  },
+  {
+    "id": "c",
+    "brief": "A bakery loads the next oven batch with as many waiting trays as will fit. The inputs count waiting trays and available slots.",
+    "rule": "Return the waiting count if it fits in the available slots. Otherwise return the number of slots.",
+    "source": "fn batch(waiting: u8, slots: u8) -> u8\nensures { ((waiting ≤ slots) × (result ≡ waiting)) ⊎ ((slots < waiting) × (result ≡ slots)) }\n{\n    if waiting == 0 { 0 } else { slots }\n}\n"
+  },
+  {
+    "id": "d",
+    "brief": "A label printer has two rolls loaded. The app may select either roll and must report the width of the selected roll in millimeters.",
+    "rule": "The width may be any whole number between the two loaded widths, including both endpoints, in either input order.",
+    "source": "fn label_width(left: u8, right: u8) -> u8\nensures { ((left ≤ result) × (result ≤ right)) ⊎ ((right ≤ result) × (result ≤ left)) }\n{\n    left\n}\n"
+  },
+  {
+    "id": "e",
+    "brief": "A bus station displays the latest platform assignment. A live value of zero means there is no update, so the sign keeps the scheduled platform in that case.",
+    "rule": "Use the scheduled value when the live value is zero. Use the live value when it is positive.",
+    "source": "fn platform(scheduled: u8, live: u8) -> u8\nensures { ((live ≡ 0) × (result ≡ scheduled)) ⊎ ((0 < live) × (result ≡ live)) }\n{\n    if live == 0 { scheduled } else { live }\n}\n"
+  },
+  {
+    "id": "f",
+    "brief": "A puzzle tournament gives each player two attempts. The leaderboard must display the best score the player achieved. Higher scores are better.",
+    "rule": "The displayed score must be at least as high as each attempt.",
+    "source": "fn leaderboard(first: u8, second: u8) -> u8\nensures { (first ≤ result) × (second ≤ result) }\n{\n    if first > second { first } else { second }\n}\n"
+  },
+  {
+    "id": "g",
+    "brief": "An arcade game pays the player with the higher score. Return 1 for the left player, 2 for the right player and 0 if the jackpot carries over after a tie.",
+    "rule": "Return zero for equal scores, one if the right score is lower and two if the left score is lower.",
+    "source": "fn payout(left: u8, right: u8) -> u8\nensures { ((left ≡ right) × (result ≡ 0)) ⊎ (((right < left) × (result ≡ 1)) ⊎ ((left < right) × (result ≡ 2))) }\n{\n    if left == right { 0 } else { if left > right { 1 } else { 2 } }\n}\n"
+  },
+  {
+    "id": "h",
+    "brief": "A print shop assigns each job to the printer with the shorter queue. When the queues are equally long, the policy must allow staff to choose either printer. The printers are numbered 1 and 2.",
+    "rule": "Choose printer 1 if its queue is no longer than printer 2’s queue. Choose printer 2 otherwise.",
+    "source": "fn assign_printer(queue1: u8, queue2: u8) -> u8\nensures { ((queue1 ≤ queue2) × (result ≡ 1)) ⊎ ((queue2 < queue1) × (result ≡ 2)) }\n{\n    if queue1 < queue2 { 1 } else { 2 }\n}\n"
+  }
+]

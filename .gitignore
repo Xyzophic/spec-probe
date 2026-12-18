@@ -7,3 +7,4 @@ rerun-*.json
 .coverage
 .pytest_cache/
 .DS_Store
+/evaluation/portable/num/target/

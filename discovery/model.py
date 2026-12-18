@@ -99,8 +99,15 @@ def infer(outputs, numbers):
               ("y", mask(z == i % 256 for i, z in enumerate(outputs)))]
     for k in sorted(numbers & set(outputs)):
         leaves.append((str(k), mask(z == k for z in outputs)))
-    splits = list(guards(numbers))
+    return fit_tree(leaves, list(guards(numbers)))
 
+
+class NoFit(ValueError):
+    """A well-formed table has no exact tree in this vocabulary."""
+
+
+def fit_tree(leaves, splits):
+    """Find a small exact tree from opaque labels and their input coverage masks."""
     def fit(rows, depth):
         for name, matches in leaves:
             if rows & matches == rows:
@@ -127,5 +134,5 @@ def infer(outputs, numbers):
 
     fitted = fit((1 << SIZE) - 1, 2)
     if fitted is None:
-        raise ValueError("No exact decision tree found in the supported vocabulary")
+        raise NoFit("No exact decision tree found in the supported vocabulary")
     return fitted[1]

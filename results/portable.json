@@ -1,0 +1,631 @@
+{
+  "evaluation": {
+    "cargo_lock_sha256": "6abb8bc89028bcbfe9b830b45ccdb35f83cce5ade5c83cd12192387cc48b9783",
+    "cases": {
+      "average_ceil": {
+        "counts": {
+          "ambiguous": 65280,
+          "impossible": 0,
+          "unconstrained": 2,
+          "violations": 0
+        },
+        "declared": "ensures { ((x ≤ result) × (result ≤ y)) ⊎ ((y ≤ result) × (result ≤ x)) }",
+        "expression": [
+          "ceil_mean",
+          "x",
+          "y"
+        ],
+        "inferred": "ceil_mean(x, y)",
+        "input_pairs": 65536,
+        "outputs_sha256": "7edbf4eb9d0bef69910a99bd5665a2e6ff617945bbd934116f6623edecad48bd",
+        "representation": "formula",
+        "review": [
+          {
+            "allowed_count": 3,
+            "allowed_examples": [
+              1,
+              2,
+              3
+            ],
+            "inputs": [
+              1,
+              3
+            ],
+            "kind": "ambiguity",
+            "observed": 2,
+            "policies": {
+              "max(x, y)": 3,
+              "min(x, y)": 1,
+              "x": 1,
+              "y": 3
+            }
+          }
+        ],
+        "status": "flexible",
+        "valid_simple_policies": [
+          "x",
+          "y",
+          "min(x, y)",
+          "max(x, y)"
+        ]
+      },
+      "average_floor": {
+        "counts": {
+          "ambiguous": 65280,
+          "impossible": 0,
+          "unconstrained": 2,
+          "violations": 0
+        },
+        "declared": "ensures { ((x ≤ result) × (result ≤ y)) ⊎ ((y ≤ result) × (result ≤ x)) }",
+        "expression": [
+          "floor_mean",
+          "x",
+          "y"
+        ],
+        "inferred": "floor_mean(x, y)",
+        "input_pairs": 65536,
+        "outputs_sha256": "2d9560dfe43979a9dd3087503084fe5b2b022fde8707f85c5dca44181a0f678b",
+        "representation": "formula",
+        "review": [
+          {
+            "allowed_count": 3,
+            "allowed_examples": [
+              1,
+              2,
+              3
+            ],
+            "inputs": [
+              1,
+              3
+            ],
+            "kind": "ambiguity",
+            "observed": 2,
+            "policies": {
+              "max(x, y)": 3,
+              "min(x, y)": 1,
+              "x": 1,
+              "y": 3
+            }
+          }
+        ],
+        "status": "flexible",
+        "valid_simple_policies": [
+          "x",
+          "y",
+          "min(x, y)",
+          "max(x, y)"
+        ]
+      },
+      "division_width": {
+        "counts": {
+          "ambiguous": 65536,
+          "impossible": 0,
+          "unconstrained": 0,
+          "violations": 0
+        },
+        "declared": "ensures { (result ≡ 4) ⊎ (result ≡ 8) }",
+        "expression": [
+          "if",
+          [
+            "lt",
+            4,
+            "y"
+          ],
+          8,
+          [
+            "if",
+            [
+              "and",
+              "x",
+              1
+            ],
+            8,
+            4
+          ]
+        ],
+        "inferred": "if (4 < y) then 8 else if (x & 1) then 8 else 4",
+        "input_pairs": 65536,
+        "outputs_sha256": "d75340801355e32b18dfa883f1dcf3e7b7639605640bcf49920230fbcb10a587",
+        "representation": "formula",
+        "review": [
+          {
+            "allowed_count": 2,
+            "allowed_examples": [
+              4,
+              8
+            ],
+            "inputs": [
+              1,
+              2
+            ],
+            "kind": "ambiguity",
+            "observed": 8,
+            "policies": {}
+          }
+        ],
+        "status": "flexible",
+        "valid_simple_policies": []
+      },
+      "gcd": {
+        "counts": {
+          "ambiguous": 65535,
+          "impossible": 0,
+          "unconstrained": 511,
+          "violations": 0
+        },
+        "declared": "ensures { (result ≤ x) ⊎ (result ≤ y) }",
+        "expression": [
+          "gcd",
+          "x",
+          "y"
+        ],
+        "inferred": "gcd(x, y)",
+        "input_pairs": 65536,
+        "outputs_sha256": "3a8e20352662b4c0a51ba6c3faf9512ab4ed9b679ff926ee90e1896edf46479e",
+        "representation": "formula",
+        "review": [
+          {
+            "allowed_count": 3,
+            "allowed_examples": [
+              0,
+              1,
+              2
+            ],
+            "inputs": [
+              1,
+              2
+            ],
+            "kind": "ambiguity",
+            "observed": 1,
+            "policies": {
+              "0": 0,
+              "max(x, y)": 2,
+              "min(x, y)": 1,
+              "x": 1,
+              "y": 2
+            }
+          }
+        ],
+        "status": "flexible",
+        "valid_simple_policies": [
+          "x",
+          "y",
+          "min(x, y)",
+          "max(x, y)",
+          "0"
+        ]
+      },
+      "is_escape": {
+        "counts": {
+          "ambiguous": 65536,
+          "impossible": 0,
+          "unconstrained": 0,
+          "violations": 0
+        },
+        "declared": "ensures { result ≤ 1 }",
+        "expression": [
+          "member",
+          [
+            [
+              92,
+              34
+            ],
+            [
+              92,
+              39
+            ],
+            [
+              92,
+              48
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              92,
+              110
+            ],
+            [
+              92,
+              114
+            ],
+            [
+              92,
+              116
+            ]
+          ]
+        ],
+        "inferred": "1 on 7 listed pairs, 0 elsewhere",
+        "input_pairs": 65536,
+        "outputs_sha256": "2e09f6b8ce57fc4a5df225ec95f6351592218fd0898b1ca2958f20fda3f41c6d",
+        "representation": "lookup",
+        "review": [
+          {
+            "allowed_count": 2,
+            "allowed_examples": [
+              0,
+              1
+            ],
+            "inputs": [
+              1,
+              2
+            ],
+            "kind": "ambiguity",
+            "observed": 0,
+            "policies": {
+              "0": 0,
+              "1": 1
+            }
+          }
+        ],
+        "status": "flexible",
+        "valid_simple_policies": [
+          "0",
+          "1"
+        ]
+      },
+      "is_header": {
+        "counts": {
+          "ambiguous": 65536,
+          "impossible": 0,
+          "unconstrained": 0,
+          "violations": 0
+        },
+        "declared": "ensures { result ≤ 1 }",
+        "expression": [
+          "member",
+          [
+            [
+              8,
+              29
+            ],
+            [
+              8,
+              91
+            ],
+            [
+              8,
+              153
+            ],
+            [
+              8,
+              215
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              24,
+              87
+            ],
+            [
+              24,
+              149
+            ],
+            [
+              24,
+              211
+            ],
+            [
+              40,
+              21
+            ],
+            [
+              40,
+              83
+            ],
+            [
+              40,
+              145
+            ],
+            [
+              40,
+              207
+            ],
+            [
+              56,
+              17
+            ],
+            [
+              56,
+              79
+            ],
+            [
+              56,
+              141
+            ],
+            [
+              56,
+              203
+            ],
+            [
+              72,
+              13
+            ],
+            [
+              72,
+              75
+            ],
+            [
+              72,
+              137
+            ],
+            [
+              72,
+              199
+            ],
+            [
+              88,
+              9
+            ],
+            [
+              88,
+              71
+            ],
+            [
+              88,
+              133
+            ],
+            [
+              88,
+              195
+            ],
+            [
+              104,
+              5
+            ],
+            [
+              104,
+              67
+            ],
+            [
+              104,
+              129
+            ],
+            [
+              104,
+              222
+            ],
+            [
+              120,
+              1
+            ],
+            [
+              120,
+              94
+            ],
+            [
+              120,
+              156
+            ],
+            [
+              120,
+              218
+            ]
+          ]
+        ],
+        "inferred": "1 on 32 listed pairs, 0 elsewhere",
+        "input_pairs": 65536,
+        "outputs_sha256": "10b3ba3b3df1f66c1211941623f6283f9e2080b4280a6e460530ae60e81c6e59",
+        "representation": "lookup",
+        "review": [
+          {
+            "allowed_count": 2,
+            "allowed_examples": [
+              0,
+              1
+            ],
+            "inputs": [
+              1,
+              2
+            ],
+            "kind": "ambiguity",
+            "observed": 0,
+            "policies": {
+              "0": 0,
+              "1": 1
+            }
+          }
+        ],
+        "status": "flexible",
+        "valid_simple_policies": [
+          "0",
+          "1"
+        ]
+      },
+      "left_by": {
+        "counts": {
+          "ambiguous": 65280,
+          "impossible": 0,
+          "unconstrained": 256,
+          "violations": 0
+        },
+        "declared": "ensures { result ≤ x }",
+        "expression": [
+          "if",
+          [
+            "lt",
+            "y",
+            "x"
+          ],
+          "x",
+          [
+            "sat_sub",
+            "x",
+            2
+          ]
+        ],
+        "inferred": "if (y < x) then x else sat_sub(x, 2)",
+        "input_pairs": 65536,
+        "outputs_sha256": "836362837ecf08564d4e3c0b1c46c33a4009b0777f37adb3f5fd4bf04bba6642",
+        "representation": "formula",
+        "review": [
+          {
+            "allowed_count": 3,
+            "allowed_examples": [
+              0,
+              1,
+              2
+            ],
+            "inputs": [
+              2,
+              1
+            ],
+            "kind": "ambiguity",
+            "observed": 2,
+            "policies": {
+              "0": 0,
+              "min(x, y)": 1,
+              "x": 2
+            }
+          }
+        ],
+        "status": "flexible",
+        "valid_simple_policies": [
+          "x",
+          "min(x, y)",
+          "0"
+        ]
+      },
+      "own_flags": {
+        "counts": {
+          "ambiguous": 65536,
+          "impossible": 0,
+          "unconstrained": 0,
+          "violations": 0
+        },
+        "declared": "ensures { result ≤ 23 }",
+        "expression": [
+          "if",
+          [
+            "eq",
+            "y",
+            3
+          ],
+          [
+            "or",
+            [
+              "and",
+              "x",
+              7
+            ],
+            16
+          ],
+          [
+            "and",
+            "x",
+            7
+          ]
+        ],
+        "inferred": "if (y == 3) then ((x & 7) | 16) else (x & 7)",
+        "input_pairs": 65536,
+        "outputs_sha256": "de7b1c2718ddecda8568c91cbb9724ba2e94b4611de21a6abf07af9ace06d9d8",
+        "representation": "formula",
+        "review": [
+          {
+            "allowed_count": 24,
+            "allowed_examples": [
+              0,
+              1,
+              2
+            ],
+            "inputs": [
+              1,
+              2
+            ],
+            "kind": "ambiguity",
+            "observed": 1,
+            "policies": {
+              "0": 0,
+              "1": 1
+            }
+          }
+        ],
+        "status": "flexible",
+        "valid_simple_policies": [
+          "0",
+          "1"
+        ]
+      },
+      "target": {
+        "counts": {
+          "ambiguous": 0,
+          "impossible": 0,
+          "unconstrained": 0,
+          "violations": 0
+        },
+        "declared": "ensures { ((x < 255) × (result ≡ x)) ⊎ ((x ≡ 255) × (((y ≡ 16) × (result ≡ 31)) ⊎ (((y < 16) ⊎ (16 < y)) × (result ≡ 0)))) }",
+        "expression": [
+          "if",
+          [
+            "lt",
+            "x",
+            255
+          ],
+          "x",
+          [
+            "if",
+            [
+              "eq",
+              "y",
+              16
+            ],
+            31,
+            0
+          ]
+        ],
+        "inferred": "if (x < 255) then x else if (y == 16) then 31 else 0",
+        "input_pairs": 65536,
+        "outputs_sha256": "0641283da97520ec1d10e5a2b3b80d7749e43d546c928a30a0489ab925c81532",
+        "representation": "formula",
+        "review": [
+          {
+            "kind": "confirm",
+            "samples": [
+              {
+                "inputs": [
+                  0,
+                  0
+                ],
+                "observed": 0
+              },
+              {
+                "inputs": [
+                  1,
+                  0
+                ],
+                "observed": 1
+              }
+            ]
+          }
+        ],
+        "status": "exact",
+        "valid_simple_policies": []
+      }
+    },
+    "inputs_sha256": "cb8aee6d530b76648ffc278bf90ebce3e2fce45fd8a65a8723a0b4ff67114ad0",
+    "odd_sums_exactly_match_differences": true,
+    "register_model_sha256": "78c66566c10fa6aabc0bc696e354553b65c7950e726dddeae6fcb7b258165bc8",
+    "rounding": {
+      "both_allowed_differences": 32768,
+      "both_conform": true,
+      "different_pairs": 32768,
+      "excluded_pairs": [
+        0,
+        0
+      ],
+      "witness": {
+        "first": 0,
+        "inputs": [
+          0,
+          1
+        ],
+        "second": 1
+      }
+    },
+    "source_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56"
+  },
+  "rustc": "rustc 1.99.0-nightly (d453bdd8f 2026-08-14)"
+}

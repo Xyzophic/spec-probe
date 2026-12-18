@@ -1,0 +1,7 @@
+// Standalone model of the compiler's register choice with constants resolved.
+#[total]
+pub fn register(home: u8, class: u8) -> u8
+    ensures { ((home < 255) × (result ≡ home)) ⊎ ((home ≡ 255) × (((class ≡ 16) × (result ≡ 31)) ⊎ (((class < 16) ⊎ (16 < class)) × (result ≡ 0)))) }
+{
+    if home == 255 { if class == 16 { 31 } else { 0 } } else { home }
+}

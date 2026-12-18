@@ -1,0 +1,74 @@
+{
+  "a": {
+    "change": true,
+    "reason": "At $35 the customer qualifies for free delivery. The rule requires a $6 charge in this example.",
+    "witness": [
+      35,
+      6,
+      0
+    ]
+  },
+  "b": {
+    "change": false,
+    "reason": "Both nominated IDs are valid choices. Choosing the smaller ID is one permitted policy.",
+    "witness": [
+      16,
+      3,
+      16
+    ]
+  },
+  "c": {
+    "change": false,
+    "reason": "The rule gives the largest feasible batch. With three trays and five slots the body returns five, so the implementation needs the fix.",
+    "witness": [
+      3,
+      5,
+      3
+    ]
+  },
+  "d": {
+    "change": true,
+    "reason": "The rule permits a width of 50 mm when the only rolls are 40 mm and 60 mm wide.",
+    "witness": [
+      40,
+      60,
+      50
+    ]
+  },
+  "e": {
+    "change": false,
+    "reason": "The rule uses the scheduled platform exactly when the live feed has no assignment.",
+    "witness": [
+      7,
+      0,
+      7
+    ]
+  },
+  "f": {
+    "change": true,
+    "reason": "A score of 90 satisfies the rule after attempts of 72 and 84. The best score achieved was 84.",
+    "witness": [
+      72,
+      84,
+      90
+    ]
+  },
+  "g": {
+    "change": false,
+    "reason": "The three score comparisons cover every pair and give the specified winner or carryover code.",
+    "witness": [
+      12,
+      12,
+      0
+    ]
+  },
+  "h": {
+    "change": true,
+    "reason": "At equal queue lengths staff may select printer 2. The rule requires printer 1 and excludes that choice.",
+    "witness": [
+      4,
+      4,
+      2
+    ]
+  }
+}

@@ -39,13 +39,24 @@ def boundaries(candidate, allowed):
 
 
 def owner_examples(body, allowed, examples):
+    return check_examples(lambda x, y: evaluate(body, x, y), allowed, examples)
+
+
+def validate_examples(examples):
     seen = {}
     for x, y, z in examples:
         if any(type(n) is not int or n not in BYTE for n in (x, y, z)):
             raise ValueError("Expected three bytes per owner example")
         if seen.setdefault((x, y), z) != z:
             raise ValueError(f"Conflicting expected answers for ({x}, {y})")
-        actual = evaluate(body, x, y)
+
+
+def check_examples(result_at, allowed, examples):
+    """Check a reviewer's decisions independently of any learned expression."""
+    examples = list(examples)
+    validate_examples(examples)
+    for x, y, z in examples:
+        actual = result_at(x, y)
         yield dict(inputs=[x, y], expected=z, observed=actual, matches_body=(actual == z),
                    allowed_by_rule=bool(allowed(x, y) & (1 << z)))
 
