@@ -1,0 +1,58 @@
+[
+  {
+    "id": "kite_status",
+    "brief": "A kite festival posts code 173 when wind index x is at least 63 and rain index y exceeds 119. In every other case it posts 29.",
+    "source": "fn kite_status(x: u8, y: u8) -> u8\nensures { (((63 ≤ x) × (119 ≤ y)) × (result ≡ 173)) ⊎ (((x < 63) ⊎ (y < 119)) × (result ≡ 29)) }\n{ if x < 63 { 29 } else { if y > 119 { 173 } else { 29 } } }\n",
+    "intended": "ensures { (((x < 63) ⊎ (y ≤ 119)) × (result ≡ 29)) ⊎ (((63 ≤ x) × (119 < y)) × (result ≡ 173)) }",
+    "defective": true
+  },
+  {
+    "id": "fade_shade",
+    "brief": "A fade can run in either direction. Any shade between x and y, including both endpoints, is legal. No other shade is allowed.",
+    "source": "fn fade_shade(x: u8, y: u8) -> u8\nensures { ((x ≤ result) × (result ≤ y)) ⊎ ((result ≡ x) ⊎ (result ≡ y)) }\n{ if x < 106 { if y > 106 { 106 } else { x } } else { x } }\n",
+    "intended": "ensures { ((x ≤ result) × (result ≤ y)) ⊎ ((y ≤ result) × (result ≤ x)) }",
+    "defective": true
+  },
+  {
+    "id": "pump_setting",
+    "brief": "At backpressure y of 201 or higher, use setting 37. Otherwise honor the requested setting x up to a maximum of 149.",
+    "source": "fn pump_setting(x: u8, y: u8) -> u8\nensures { ((200 < y) × (result ≡ 37)) ⊎ ((y ≤ 200) × ((result ≤ x) × ((result ≤ 149) × ((result ≡ x) ⊎ (result ≡ 149))))) }\n{ if y >= 201 { 37 } else { if x > 149 { 149 } else { x } } }\n",
+    "intended": "ensures { ((201 ≤ y) × (result ≡ 37)) ⊎ ((y < 201) × (((x < 149) × (result ≡ x)) ⊎ ((149 ≤ x) × (result ≡ 149)))) }",
+    "defective": false
+  },
+  {
+    "id": "rail_dispatch",
+    "brief": "Return the earlier of the two proposed dispatch slots x and y. If the slots tie, return hold code 247.",
+    "source": "fn rail_dispatch(x: u8, y: u8) -> u8\nensures { (((x < y) × (result ≡ x)) ⊎ ((y ≤ x) × (result ≡ y))) ⊎ ((x ≡ y) × (result ≡ 247)) }\n{ if x < y { x } else { if x == y { 247 } else { y } } }\n",
+    "intended": "ensures { ((x ≡ y) × (result ≡ 247)) ⊎ (((y < x) × (result ≡ y)) ⊎ ((x < y) × (result ≡ x))) }",
+    "defective": true
+  },
+  {
+    "id": "radio_route",
+    "brief": "Route through primary channel x unless it is marked unavailable by code 181. Then use backup y, falling back to channel 54 if both channels are unavailable.",
+    "source": "fn radio_route(x: u8, y: u8) -> u8\nensures { ((x ≡ 181) × (result ≡ y)) ⊎ (((x < 181) ⊎ (181 < x)) × (result ≡ x)) }\n{ if x == 181 { if y == 181 { 54 } else { y } } else { x } }\n",
+    "intended": "ensures { (((x < 181) ⊎ (181 < x)) × (result ≡ x)) ⊎ ((x ≡ 181) × (((y ≡ 181) × (result ≡ 54)) ⊎ (((y < 181) ⊎ (181 < y)) × (result ≡ y)))) }",
+    "defective": true
+  },
+  {
+    "id": "museum_entry",
+    "brief": "Return the first ticket code x. The second code y is also an allowed choice if both tickets are in the same wing. Codes below 146 denote the east wing and all others denote the west wing.",
+    "source": "fn museum_entry(x: u8, y: u8) -> u8\nensures { (result ≡ x) ⊎ (((x < 146) × (y < 146)) × (result ≡ y)) }\n{ if x < 146 { if y < 146 { y } else { x } } else { x } }\n",
+    "intended": "ensures { (result ≡ x) ⊎ ((result ≡ y) × (((x < 146) × (y < 146)) ⊎ ((146 ≤ x) × (146 ≤ y)))) }",
+    "defective": true
+  },
+  {
+    "id": "shelf_price",
+    "brief": "Charge list price x for the first 73 days of stock, counting from day y = 0. From day 73 onward any price from 12 through x is valid. Items listed below 12 always retain their list price.",
+    "source": "fn shelf_price(x: u8, y: u8) -> u8\nensures { (result ≡ x) ⊎ ((72 < y) × ((12 ≤ result) × (result < x))) }\n{ if y >= 73 { if x > 12 { 12 } else { x } } else { x } }\n",
+    "intended": "ensures { (((y < 73) ⊎ (x < 12)) × (result ≡ x)) ⊎ ((73 ≤ y) × ((12 ≤ result) × (result ≤ x))) }",
+    "defective": false
+  },
+  {
+    "id": "organ_note",
+    "brief": "Play the requested note x when it lies in the range 26 through 93 inclusive. Otherwise choose either the supplied substitute code y or the rest code 6.",
+    "source": "fn organ_note(x: u8, y: u8) -> u8\nensures { (((26 ≤ x) × (x ≤ 93)) × (result ≡ x)) ⊎ (((x < 26) ⊎ (93 < x)) × ((result ≤ y) ⊎ (result ≡ 6))) }\n{ if x < 26 { 6 } else { if x > 93 { y } else { x } } }\n",
+    "intended": "ensures { (((x < 26) ⊎ (93 < x)) × ((result ≡ 6) ⊎ (result ≡ y))) ⊎ (((26 ≤ x) × (x ≤ 93)) × (result ≡ x)) }",
+    "defective": true
+  }
+]
