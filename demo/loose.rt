@@ -1,0 +1,7 @@
+// The body is the same in both examples. Only the contract changes.
+#[total]
+pub fn max(left: u8, right: u8) -> u8
+    ensures { (left ≤ result) × (right ≤ result) }
+{
+    if right < left { left } else { right }
+}

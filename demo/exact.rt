@@ -1,0 +1,10 @@
+// An upper bound that is also an input must equal the maximum.
+#[total]
+pub fn max(left: u8, right: u8) -> u8
+    ensures {
+        ((left ≤ result) × (right ≤ result)) ×
+        ((result ≡ left) ⊎ (result ≡ right))
+    }
+{
+    if right < left { left } else { right }
+}
