@@ -1,0 +1,9 @@
+{
+  "name": "midpoint",
+  "bits": 64,
+  "inputs": ["x", "y"],
+  "before": "(x + y) // 2",
+  "after": "min(x, y) + abs(x - y) // 2",
+  "ensures": "2 * result <= x + y < 2 * (result + 1)",
+  "change": "before == after"
+}

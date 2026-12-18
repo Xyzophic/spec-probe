@@ -1,0 +1,9 @@
+{
+  "name": "deadline",
+  "bits": 64,
+  "inputs": ["now", "delay", "limit"],
+  "before": "saturate(now + min(delay, limit))",
+  "after": "min(wrap(now + delay), saturate(now + limit))",
+  "ensures": "now <= result <= now + limit",
+  "change": "before == after"
+}

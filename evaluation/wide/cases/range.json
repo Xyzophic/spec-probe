@@ -1,0 +1,10 @@
+{
+  "name": "range",
+  "bits": 64,
+  "inputs": ["start", "end", "cap"],
+  "requires": "start <= end",
+  "before": "saturate(min(end, cap) - start)",
+  "after": "abs(min(end, cap) - start)",
+  "ensures": "result <= end - start and result <= cap",
+  "change": "before == after"
+}

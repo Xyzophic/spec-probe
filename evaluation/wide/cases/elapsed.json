@@ -1,0 +1,9 @@
+{
+  "name": "elapsed",
+  "bits": 64,
+  "inputs": ["ticks"],
+  "before": "ticks // 1000000",
+  "after": "ticks // 1000000000 * 1000 + (ticks % 1000000000) // 1000000",
+  "ensures": "1000000 * result <= ticks < 1000000 * (result + 1)",
+  "change": "before == after"
+}

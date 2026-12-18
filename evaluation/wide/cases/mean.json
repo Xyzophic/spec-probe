@@ -1,0 +1,9 @@
+{
+  "name": "mean",
+  "bits": 32,
+  "inputs": ["x", "y"],
+  "before": "(x + y) // 2",
+  "after": "(x + y + 1) // 2",
+  "ensures": "min(x, y) <= result <= max(x, y)",
+  "change": "after == before + (x + y) % 2"
+}

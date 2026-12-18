@@ -1,0 +1,10 @@
+{
+  "name": "go-duration",
+  "bits": 64,
+  "inputs": ["duration", "quantum"],
+  "requires": "duration < quantum <= 9223372036854775807",
+  "before": "0 if 2 * duration >= 9223372036854775808 or 2 * duration < quantum else quantum",
+  "after": "0 if 2 * duration < quantum else quantum",
+  "ensures": "result == 0 or result == quantum",
+  "change": "before == after or (duration >= 4611686018427387904 and after > before)"
+}

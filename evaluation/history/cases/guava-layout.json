@@ -1,0 +1,10 @@
+{
+  "name": "guava-layout",
+  "bits": 32,
+  "inputs": ["columns", "occupied"],
+  "requires": "2 <= columns <= 65536 and 65536 <= occupied <= 131072",
+  "before": "1 if columns >= 32768 or occupied > 32768 * columns else 0",
+  "after": "1 if occupied > (65536 * columns) // 2 else 0",
+  "ensures": "result == 0 or result == 1",
+  "change": "before == after or (columns >= 32768 and after < before)"
+}

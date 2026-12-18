@@ -1,0 +1,9 @@
+{
+  "name": "pages",
+  "bits": 64,
+  "inputs": ["size"],
+  "before": "(size + 4095) // 4096",
+  "after": "saturate(size + 4095) // 4096",
+  "ensures": "size // 4096 <= result <= (size + 4095) // 4096",
+  "change": "before == after"
+}

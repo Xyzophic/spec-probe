@@ -1,0 +1,10 @@
+{
+  "name": "moment-october",
+  "bits": 32,
+  "inputs": ["year", "day", "target"],
+  "requires": "1900 <= year <= 2099 and 1900 <= target <= 2099 and 1 <= day <= 31",
+  "before": "10000 * target + 1000 + (31 if year % 4 == 0 and year != 1900 else day)",
+  "after": "10000 * target + 1000 + day",
+  "ensures": "10000 * target + 1001 <= result <= 10000 * target + 1031",
+  "change": "before == after or (year % 4 == 0 and after < before)"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "commons-half-day",
+  "bits": 8,
+  "inputs": ["hour"],
+  "requires": "hour < 24",
+  "before": "12 * (hour // 12) + (12 if hour % 12 > 6 else 0)",
+  "after": "12 * (hour // 12) + (12 if hour % 12 >= 6 else 0)",
+  "ensures": "result % 12 == 0 and abs(result - hour) <= 6",
+  "change": "after == before or (hour % 12 == 6 and after == before + 12)"
+}

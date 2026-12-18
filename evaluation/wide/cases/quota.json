@@ -1,0 +1,9 @@
+{
+  "name": "quota",
+  "bits": 32,
+  "inputs": ["used", "free", "cap"],
+  "before": "min(saturate(used - free) // 1024, cap)",
+  "after": "min((saturate(used - free) + 1023) // 1024, cap)",
+  "ensures": "result <= cap and (used > free or result == 0)",
+  "change": "after == before + (1 if used > free and (used - free) % 1024 != 0 and before < cap else 0)"
+}

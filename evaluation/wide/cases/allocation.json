@@ -1,0 +1,9 @@
+{
+  "name": "allocation",
+  "bits": 32,
+  "inputs": ["payload", "header"],
+  "before": "saturate((saturate(payload + header) + 63) // 64 * 64)",
+  "after": "saturate((payload + header + 63) // 64 * 64)",
+  "ensures": "result == saturate((payload + header + 63) // 64 * 64)",
+  "change": "before == after"
+}

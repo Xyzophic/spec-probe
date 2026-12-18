@@ -1,0 +1,10 @@
+{
+  "mean":       {"status": "pass", "sat": ["domain", "difference", "ambiguity"]},
+  "midpoint":   {"status": "pass", "sat": ["domain"]},
+  "elapsed":    {"status": "pass", "sat": ["domain"]},
+  "pages":      {"status": "fail", "sat": ["domain", "difference", "ambiguity", "change_violation"]},
+  "deadline":   {"status": "fail", "sat": ["domain", "after_violation", "ambiguity", "change_violation"]},
+  "range":      {"status": "fail", "sat": ["domain", "after_violation", "difference", "ambiguity", "change_violation"]},
+  "allocation": {"status": "pass", "sat": ["domain"]},
+  "quota":      {"status": "pass", "sat": ["domain", "difference", "ambiguity"]}
+}
