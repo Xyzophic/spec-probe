@@ -1,0 +1,770 @@
+[
+  {
+    "id": "01",
+    "section": "Missing limits",
+    "title": "Withdrawal limit",
+    "inputs": {
+      "x": "request",
+      "y": "available balance"
+    },
+    "output": "amount paid",
+    "proposal": "Pay any amount up to the request.",
+    "question": "May a withdrawal exceed the available balance?",
+    "intended_policy": "Pay the smaller of the request and the balance.",
+    "rule": "ensures { result ≤ x }",
+    "baseline": "ensures { ((x ≤ y) × (result ≡ x)) ⊎ ((y < x) × (result ≡ y)) }",
+    "example": [
+      100,
+      40
+    ],
+    "expected": {
+      "counts": {
+        "single": 256,
+        "multiple": 65280,
+        "impossible": 0,
+        "newly_allowed": 65280,
+        "newly_excluded": 0
+      },
+      "example_allowed_ranges": [
+        [
+          0,
+          100
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          40,
+          40
+        ]
+      ]
+    }
+  },
+  {
+    "id": "02",
+    "section": "Missing limits",
+    "title": "Consent to send",
+    "inputs": {
+      "x": "signed in",
+      "y": "opted in"
+    },
+    "output": "send (1) or skip (0)",
+    "proposal": "Send only to signed-in users. Skipping is always allowed.",
+    "question": "Can a signed-in user who opted out still receive a message?",
+    "intended_policy": "Send exactly when both flags are positive.",
+    "rule": "ensures { ((0 < x) × (result ≡ 1)) ⊎ (result ≡ 0) }",
+    "baseline": "ensures { (((0 < x) × (0 < y)) × (result ≡ 1)) ⊎ (((x ≡ 0) ⊎ (y ≡ 0)) × (result ≡ 0)) }",
+    "example": [
+      1,
+      0
+    ],
+    "expected": {
+      "counts": {
+        "single": 256,
+        "multiple": 65280,
+        "impossible": 0,
+        "newly_allowed": 65280,
+        "newly_excluded": 0
+      },
+      "example_allowed_ranges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "03",
+    "section": "Missing limits",
+    "title": "Progress checkpoint",
+    "inputs": {
+      "x": "saved position",
+      "y": "latest observation"
+    },
+    "output": "new position",
+    "proposal": "The saved position may never move backward.",
+    "question": "Can the checkpoint advance beyond anything observed?",
+    "intended_policy": "Allow any position from the saved value through the higher of the two inputs.",
+    "rule": "ensures { x ≤ result }",
+    "baseline": "ensures { (x ≤ result) × (result ≤ specs.larger x y) }",
+    "example": [
+      251,
+      253
+    ],
+    "expected": {
+      "counts": {
+        "single": 256,
+        "multiple": 65280,
+        "impossible": 0,
+        "newly_allowed": 65025,
+        "newly_excluded": 0
+      },
+      "example_allowed_ranges": [
+        [
+          251,
+          255
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          251,
+          253
+        ]
+      ]
+    }
+  },
+  {
+    "id": "04",
+    "section": "Missing limits",
+    "title": "Comparison status",
+    "inputs": {
+      "x": "actual",
+      "y": "expected"
+    },
+    "output": "status code",
+    "proposal": "Return zero for a match and any positive code for a mismatch.",
+    "question": "Can a caller rely on one specific mismatch code?",
+    "intended_policy": "Use 0 for a match and 1 for a mismatch.",
+    "rule": "ensures { ((x ≡ y) × (result ≡ 0)) ⊎ (((x < y) ⊎ (y < x)) × (0 < result)) }",
+    "baseline": "ensures { (((x < y) ⊎ (y < x)) × (result ≡ 1)) ⊎ ((x ≡ y) × (result ≡ 0)) }",
+    "example": [
+      7,
+      9
+    ],
+    "expected": {
+      "counts": {
+        "single": 256,
+        "multiple": 65280,
+        "impossible": 0,
+        "newly_allowed": 65280,
+        "newly_excluded": 0
+      },
+      "example_allowed_ranges": [
+        [
+          1,
+          255
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "05",
+    "section": "Ambiguous choices",
+    "title": "Free shipping",
+    "inputs": {
+      "x": "order value",
+      "y": "threshold"
+    },
+    "output": "free (1) or paid (0)",
+    "proposal": "Allow free shipping at or above the threshold and paid shipping at or below it.",
+    "question": "At the threshold itself, does the customer pay?",
+    "intended_policy": "Grant free shipping when the order equals or exceeds the threshold.",
+    "rule": "ensures { ((y ≤ x) × (result ≡ 1)) ⊎ ((x ≤ y) × (result ≡ 0)) }",
+    "baseline": "ensures { ((y ≤ x) × (result ≡ 1)) ⊎ ((x < y) × (result ≡ 0)) }",
+    "example": [
+      50,
+      50
+    ],
+    "expected": {
+      "counts": {
+        "single": 65280,
+        "multiple": 256,
+        "impossible": 0,
+        "newly_allowed": 256,
+        "newly_excluded": 0
+      },
+      "example_allowed_ranges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "06",
+    "section": "Ambiguous choices",
+    "title": "Configuration fallback",
+    "inputs": {
+      "x": "local setting",
+      "y": "default setting"
+    },
+    "output": "selected value",
+    "proposal": "Use a positive local setting or use the default at any time.",
+    "question": "Can the default override a valid local choice?",
+    "intended_policy": "Use the default only if the local value is zero.",
+    "rule": "ensures { ((0 < x) × (result ≡ x)) ⊎ (result ≡ y) }",
+    "baseline": "ensures { ((0 < x) × (result ≡ x)) ⊎ ((x ≡ 0) × (result ≡ y)) }",
+    "example": [
+      30,
+      60
+    ],
+    "expected": {
+      "counts": {
+        "single": 511,
+        "multiple": 65025,
+        "impossible": 0,
+        "newly_allowed": 65025,
+        "newly_excluded": 0
+      },
+      "example_allowed_ranges": [
+        [
+          30,
+          30
+        ],
+        [
+          60,
+          60
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          30,
+          30
+        ]
+      ]
+    }
+  },
+  {
+    "id": "07",
+    "section": "Ambiguous choices",
+    "title": "Published score",
+    "inputs": {
+      "x": "private score",
+      "y": "passing score"
+    },
+    "output": "displayed score",
+    "proposal": "Show 0 below the threshold. At or above it, show the threshold or the raw score.",
+    "question": "Should passing reveal the exact private score?",
+    "intended_policy": "Publish the threshold for a passing score, including a tie. Otherwise show 0.",
+    "rule": "ensures { ((x < y) × (result ≡ 0)) ⊎ ((y ≤ x) × ((result ≡ x) ⊎ (result ≡ y))) }",
+    "baseline": "ensures { ((x < y) × (result ≡ 0)) ⊎ ((y ≤ x) × (result ≡ y)) }",
+    "example": [
+      93,
+      70
+    ],
+    "expected": {
+      "counts": {
+        "single": 32896,
+        "multiple": 32640,
+        "impossible": 0,
+        "newly_allowed": 32640,
+        "newly_excluded": 0
+      },
+      "example_allowed_ranges": [
+        [
+          70,
+          70
+        ],
+        [
+          93,
+          93
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          70,
+          70
+        ]
+      ]
+    }
+  },
+  {
+    "id": "08",
+    "section": "Ambiguous choices",
+    "title": "Queue priority",
+    "inputs": {
+      "x": "urgent flag",
+      "y": "billing flag"
+    },
+    "output": "queue number",
+    "proposal": "Queue 1 is eligible for urgent work and queue 2 for billing. Use 0 if neither applies.",
+    "question": "Which queue wins when both flags are positive?",
+    "intended_policy": "Urgent work takes priority. Use billing only for nonurgent work.",
+    "rule": "ensures { (((0 < x) × (result ≡ 1)) ⊎ ((0 < y) × (result ≡ 2))) ⊎ (((x ≡ 0) × (y ≡ 0)) × (result ≡ 0)) }",
+    "baseline": "ensures { ((0 < x) × (result ≡ 1)) ⊎ ((x ≡ 0) × (((0 < y) × (result ≡ 2)) ⊎ ((y ≡ 0) × (result ≡ 0)))) }",
+    "example": [
+      1,
+      1
+    ],
+    "expected": {
+      "counts": {
+        "single": 511,
+        "multiple": 65025,
+        "impossible": 0,
+        "newly_allowed": 65025,
+        "newly_excluded": 0
+      },
+      "example_allowed_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "09",
+    "section": "Conflicting requirements",
+    "title": "Replica disagreement",
+    "inputs": {
+      "x": "replica A",
+      "y": "replica B"
+    },
+    "output": "published value",
+    "proposal": "The published value must equal each replica reading.",
+    "question": "What should the system publish when replicas disagree?",
+    "intended_policy": "Publish a shared reading. On disagreement, publish the safe default 0.",
+    "rule": "ensures { (result ≡ x) × (result ≡ y) }",
+    "baseline": "ensures { ((x ≡ y) × (result ≡ x)) ⊎ (((x < y) ⊎ (y < x)) × (result ≡ 0)) }",
+    "example": [
+      12,
+      14
+    ],
+    "expected": {
+      "counts": {
+        "single": 256,
+        "multiple": 0,
+        "impossible": 65280,
+        "newly_allowed": 0,
+        "newly_excluded": 65280
+      },
+      "example_allowed_ranges": [],
+      "example_reference_ranges": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "10",
+    "section": "Conflicting requirements",
+    "title": "All-or-nothing booking",
+    "inputs": {
+      "x": "seats requested",
+      "y": "seats left"
+    },
+    "output": "seats booked",
+    "proposal": "Fill the entire booking and never exceed the seats available.",
+    "question": "If too few seats remain, should the booking be declined?",
+    "intended_policy": "Book all requested seats if they fit. Otherwise book zero.",
+    "rule": "ensures { (result ≡ x) × (result ≤ y) }",
+    "baseline": "ensures { ((x ≤ y) × (result ≡ x)) ⊎ ((y < x) × (result ≡ 0)) }",
+    "example": [
+      4,
+      3
+    ],
+    "expected": {
+      "counts": {
+        "single": 32896,
+        "multiple": 0,
+        "impossible": 32640,
+        "newly_allowed": 0,
+        "newly_excluded": 32640
+      },
+      "example_allowed_ranges": [],
+      "example_reference_ranges": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "11",
+    "section": "Conflicting requirements",
+    "title": "Maintenance lock",
+    "inputs": {
+      "x": "lock active",
+      "y": "permission granted"
+    },
+    "output": "allow (1) or deny (0)",
+    "proposal": "A lock forces denial. The output must also follow the permission flag exactly.",
+    "question": "Can a permission override an active maintenance lock?",
+    "intended_policy": "Any active lock takes precedence. Allow only if unlocked and permitted.",
+    "rule": "ensures { ((x ≡ 0) ⊎ (result ≡ 0)) × (((0 < y) × (result ≡ 1)) ⊎ ((y ≡ 0) × (result ≡ 0))) }",
+    "baseline": "ensures { (((x ≡ 0) × (0 < y)) × (result ≡ 1)) ⊎ (((0 < x) ⊎ (y ≡ 0)) × (result ≡ 0)) }",
+    "example": [
+      1,
+      1
+    ],
+    "expected": {
+      "counts": {
+        "single": 511,
+        "multiple": 0,
+        "impossible": 65025,
+        "newly_allowed": 0,
+        "newly_excluded": 65025
+      },
+      "example_allowed_ranges": [],
+      "example_reference_ranges": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "12",
+    "section": "Conflicting requirements",
+    "title": "Minimum service fee",
+    "inputs": {
+      "x": "transaction amount",
+      "y": "fee cap"
+    },
+    "output": "fee",
+    "proposal": "Charge at least 10, without exceeding either the transaction amount or the cap.",
+    "question": "Should the fee be waived if the minimum cannot be charged?",
+    "intended_policy": "Waive the fee if the amount or cap is below 10. Otherwise keep the allowed range.",
+    "rule": "ensures { (10 ≤ result) × ((result ≤ x) × (result ≤ y)) }",
+    "baseline": "ensures { ((10 ≤ result) × ((result ≤ x) × (result ≤ y))) ⊎ (((x < 10) ⊎ (y < 10)) × (result ≡ 0)) }",
+    "example": [
+      8,
+      20
+    ],
+    "expected": {
+      "counts": {
+        "single": 491,
+        "multiple": 60025,
+        "impossible": 5020,
+        "newly_allowed": 0,
+        "newly_excluded": 5020
+      },
+      "example_allowed_ranges": [],
+      "example_reference_ranges": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "13",
+    "section": "Boundary failures",
+    "title": "Both retries disabled",
+    "inputs": {
+      "x": "first delay",
+      "y": "second delay"
+    },
+    "output": "retry delay",
+    "proposal": "Choose the shorter delay and require a result below 255. The value 255 disables retries.",
+    "question": "What if both schedules disable retries?",
+    "intended_policy": "Return the smaller delay, including 255 when both schedules are disabled.",
+    "rule": "ensures { (((x ≤ y) × (result ≡ x)) ⊎ ((y < x) × (result ≡ y))) × (result < 255) }",
+    "baseline": "ensures { ((x ≤ y) × (result ≡ x)) ⊎ ((y < x) × (result ≡ y)) }",
+    "example": [
+      255,
+      255
+    ],
+    "expected": {
+      "counts": {
+        "single": 65535,
+        "multiple": 0,
+        "impossible": 1,
+        "newly_allowed": 0,
+        "newly_excluded": 1
+      },
+      "example_allowed_ranges": [],
+      "example_reference_ranges": [
+        [
+          255,
+          255
+        ]
+      ]
+    }
+  },
+  {
+    "id": "14",
+    "section": "Boundary failures",
+    "title": "Tied scores",
+    "inputs": {
+      "x": "score A",
+      "y": "score B"
+    },
+    "output": "winner code",
+    "proposal": "Return 1 if A leads or 2 if B leads. Only a strict lead is covered.",
+    "question": "Which result represents a draw?",
+    "intended_policy": "Return 0 on a tie. Keep 1 and 2 for sole winners.",
+    "rule": "ensures { ((y < x) × (result ≡ 1)) ⊎ ((x < y) × (result ≡ 2)) }",
+    "baseline": "ensures { (((y < x) × (result ≡ 1)) ⊎ ((x < y) × (result ≡ 2))) ⊎ ((x ≡ y) × (result ≡ 0)) }",
+    "example": [
+      18,
+      18
+    ],
+    "expected": {
+      "counts": {
+        "single": 65280,
+        "multiple": 0,
+        "impossible": 256,
+        "newly_allowed": 0,
+        "newly_excluded": 256
+      },
+      "example_allowed_ranges": [],
+      "example_reference_ranges": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "15",
+    "section": "Boundary failures",
+    "title": "Adjacent time slots",
+    "inputs": {
+      "x": "current slot",
+      "y": "deadline"
+    },
+    "output": "scheduled slot",
+    "proposal": "For a future deadline, pick a slot strictly between now and then. Otherwise keep now.",
+    "question": "Is the deadline itself a legal slot?",
+    "intended_policy": "Allow any later slot through the deadline. Keep now if the deadline has passed or is now.",
+    "rule": "ensures { ((x < y) × ((x < result) × (result < y))) ⊎ ((y ≤ x) × (result ≡ x)) }",
+    "baseline": "ensures { ((x < y) × ((x < result) × (result ≤ y))) ⊎ ((y ≤ x) × (result ≡ x)) }",
+    "example": [
+      9,
+      10
+    ],
+    "expected": {
+      "counts": {
+        "single": 33150,
+        "multiple": 32131,
+        "impossible": 255,
+        "newly_allowed": 0,
+        "newly_excluded": 32640
+      },
+      "example_allowed_ranges": [],
+      "example_reference_ranges": [
+        [
+          10,
+          10
+        ]
+      ]
+    }
+  },
+  {
+    "id": "16",
+    "section": "Boundary failures",
+    "title": "Match flag overflow",
+    "inputs": {
+      "x": "first value",
+      "y": "second value"
+    },
+    "output": "match code",
+    "proposal": "Encode equality as 256 and inequality as 0 in a one-byte result.",
+    "question": "Which representable value should mean equal?",
+    "intended_policy": "Return 1 for equal inputs and 0 otherwise.",
+    "rule": "ensures { ((x ≡ y) × (result ≡ 256)) ⊎ (((x < y) ⊎ (y < x)) × (result ≡ 0)) }",
+    "baseline": "ensures { ((x ≡ y) × (result ≡ 1)) ⊎ (((x < y) ⊎ (y < x)) × (result ≡ 0)) }",
+    "example": [
+      4,
+      4
+    ],
+    "expected": {
+      "counts": {
+        "single": 65280,
+        "multiple": 0,
+        "impossible": 256,
+        "newly_allowed": 0,
+        "newly_excluded": 256
+      },
+      "example_allowed_ranges": [],
+      "example_reference_ranges": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "17",
+    "section": "Changed behavior",
+    "title": "Pass expiry",
+    "inputs": {
+      "x": "current time",
+      "y": "expiration time"
+    },
+    "output": "valid (1) or expired (0)",
+    "proposal": "A pass stays valid through its expiration time.",
+    "question": "Should a pass still work at the exact expiration time?",
+    "intended_policy": "The pass expires at the cutoff. Only earlier times are valid.",
+    "rule": "ensures { ((x ≤ y) × (result ≡ 1)) ⊎ ((y < x) × (result ≡ 0)) }",
+    "baseline": "ensures { ((x < y) × (result ≡ 1)) ⊎ ((y ≤ x) × (result ≡ 0)) }",
+    "example": [
+      12,
+      12
+    ],
+    "expected": {
+      "counts": {
+        "single": 65536,
+        "multiple": 0,
+        "impossible": 0,
+        "newly_allowed": 256,
+        "newly_excluded": 256
+      },
+      "example_allowed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "18",
+    "section": "Changed behavior",
+    "title": "Refund recipient",
+    "inputs": {
+      "x": "payer ID",
+      "y": "order editor ID"
+    },
+    "output": "recipient ID",
+    "proposal": "Route the refund to the last person who edited the order.",
+    "question": "Should a change of editor change who receives the refund?",
+    "intended_policy": "Always refund the original payer.",
+    "rule": "ensures { result ≡ y }",
+    "baseline": "ensures { result ≡ x }",
+    "example": [
+      17,
+      42
+    ],
+    "expected": {
+      "counts": {
+        "single": 65536,
+        "multiple": 0,
+        "impossible": 0,
+        "newly_allowed": 65280,
+        "newly_excluded": 65280
+      },
+      "example_allowed_ranges": [
+        [
+          42,
+          42
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          17,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "id": "19",
+    "section": "Changed behavior",
+    "title": "Retry default",
+    "inputs": {
+      "x": "local retry limit",
+      "y": "global retry limit"
+    },
+    "output": "retry limit",
+    "proposal": "Use the local limit if positive and the global value otherwise.",
+    "question": "If both settings are unset, does zero mean no retries?",
+    "intended_policy": "Use the first positive setting. When both are zero, default to three retries.",
+    "rule": "ensures { ((0 < x) × (result ≡ x)) ⊎ ((x ≡ 0) × (result ≡ y)) }",
+    "baseline": "ensures { ((0 < x) × (result ≡ x)) ⊎ ((x ≡ 0) × (((0 < y) × (result ≡ y)) ⊎ ((y ≡ 0) × (result ≡ 3)))) }",
+    "example": [
+      0,
+      0
+    ],
+    "expected": {
+      "counts": {
+        "single": 65536,
+        "multiple": 0,
+        "impossible": 0,
+        "newly_allowed": 1,
+        "newly_excluded": 1
+      },
+      "example_allowed_ranges": [
+        [
+          0,
+          0
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          3,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "id": "20",
+    "section": "Changed behavior",
+    "title": "Two approvals",
+    "inputs": {
+      "x": "first approval",
+      "y": "second approval"
+    },
+    "output": "release (1) or hold (0)",
+    "proposal": "Release as soon as either approval is present.",
+    "question": "May a single approver authorize release?",
+    "intended_policy": "Both approval flags must be positive before release.",
+    "rule": "ensures { (((0 < x) ⊎ (0 < y)) × (result ≡ 1)) ⊎ (((x ≡ 0) × (y ≡ 0)) × (result ≡ 0)) }",
+    "baseline": "ensures { (((0 < x) × (0 < y)) × (result ≡ 1)) ⊎ (((x ≡ 0) ⊎ (y ≡ 0)) × (result ≡ 0)) }",
+    "example": [
+      1,
+      0
+    ],
+    "expected": {
+      "counts": {
+        "single": 65536,
+        "multiple": 0,
+        "impossible": 0,
+        "newly_allowed": 510,
+        "newly_excluded": 510
+      },
+      "example_allowed_ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "example_reference_ranges": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,1426 @@
+{
+  "scope": "Independent finite byte model. Tests measure agreement with authored fixtures.",
+  "engine_sha256": "63887733759fe491748b2515dcdb2815d5ceafa43389e75d55bb252e25c902be",
+  "examples_sha256": "f6c311cb669cb6ff9912f7d60ffa3e615a38a0636cddb4d3f7f60ea37c04d3cf",
+  "python_version": "3.12.16",
+  "independent_check": true,
+  "summary": {
+    "examples": 20,
+    "input_pairs_per_case": 65536,
+    "case_input_pairs": 1310720,
+    "at_least_one_multi_output": 10,
+    "at_least_one_impossible": 8,
+    "both_multi_and_impossible": 2,
+    "unique_but_different": 4,
+    "different_case_input_pairs": 690976,
+    "passed": 20
+  },
+  "cases": [
+    {
+      "id": "01",
+      "title": "Withdrawal limit",
+      "finding": "multiple outputs for some inputs",
+      "different_pairs": 65280,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 256,
+          "multiple": 65280,
+          "impossible": 0,
+          "newly_allowed": 65280,
+          "newly_excluded": 0
+        },
+        "first_witnesses": {
+          "multiple": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": [
+              0,
+              1
+            ]
+          },
+          "newly_allowed": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": [
+              1
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            100,
+            40
+          ],
+          "allowed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "reference": [
+            40
+          ]
+        }
+      }
+    },
+    {
+      "id": "02",
+      "title": "Consent to send",
+      "finding": "multiple outputs for some inputs",
+      "different_pairs": 65280,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 256,
+          "multiple": 65280,
+          "impossible": 0,
+          "newly_allowed": 65280,
+          "newly_excluded": 0
+        },
+        "first_witnesses": {
+          "multiple": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": [
+              0,
+              1
+            ]
+          },
+          "newly_allowed": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": [
+              1
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            1,
+            0
+          ],
+          "allowed": [
+            0,
+            1
+          ],
+          "reference": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "03",
+      "title": "Progress checkpoint",
+      "finding": "multiple outputs for some inputs",
+      "different_pairs": 65025,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 256,
+          "multiple": 65280,
+          "impossible": 0,
+          "newly_allowed": 65025,
+          "newly_excluded": 0
+        },
+        "first_witnesses": {
+          "multiple": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              0,
+              1
+            ]
+          },
+          "newly_allowed": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              1,
+              2
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            251,
+            253
+          ],
+          "allowed": [
+            251,
+            252,
+            253,
+            254,
+            255
+          ],
+          "reference": [
+            251,
+            252,
+            253
+          ]
+        }
+      }
+    },
+    {
+      "id": "04",
+      "title": "Comparison status",
+      "finding": "multiple outputs for some inputs",
+      "different_pairs": 65280,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 256,
+          "multiple": 65280,
+          "impossible": 0,
+          "newly_allowed": 65280,
+          "newly_excluded": 0
+        },
+        "first_witnesses": {
+          "multiple": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": [
+              1,
+              2
+            ]
+          },
+          "newly_allowed": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": [
+              2,
+              3
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            7,
+            9
+          ],
+          "allowed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255
+          ],
+          "reference": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "05",
+      "title": "Free shipping",
+      "finding": "multiple outputs for some inputs",
+      "different_pairs": 256,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 65280,
+          "multiple": 256,
+          "impossible": 0,
+          "newly_allowed": 256,
+          "newly_excluded": 0
+        },
+        "first_witnesses": {
+          "multiple": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              0,
+              1
+            ]
+          },
+          "newly_allowed": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              0
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            50,
+            50
+          ],
+          "allowed": [
+            0,
+            1
+          ],
+          "reference": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "06",
+      "title": "Configuration fallback",
+      "finding": "multiple outputs for some inputs",
+      "different_pairs": 65025,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 511,
+          "multiple": 65025,
+          "impossible": 0,
+          "newly_allowed": 65025,
+          "newly_excluded": 0
+        },
+        "first_witnesses": {
+          "multiple": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": [
+              0,
+              1
+            ]
+          },
+          "newly_allowed": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": [
+              0
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            30,
+            60
+          ],
+          "allowed": [
+            30,
+            60
+          ],
+          "reference": [
+            30
+          ]
+        }
+      }
+    },
+    {
+      "id": "07",
+      "title": "Published score",
+      "finding": "multiple outputs for some inputs",
+      "different_pairs": 32640,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 32896,
+          "multiple": 32640,
+          "impossible": 0,
+          "newly_allowed": 32640,
+          "newly_excluded": 0
+        },
+        "first_witnesses": {
+          "multiple": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": [
+              0,
+              1
+            ]
+          },
+          "newly_allowed": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": [
+              1
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            93,
+            70
+          ],
+          "allowed": [
+            70,
+            93
+          ],
+          "reference": [
+            70
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "title": "Queue priority",
+      "finding": "multiple outputs for some inputs",
+      "different_pairs": 65025,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 511,
+          "multiple": 65025,
+          "impossible": 0,
+          "newly_allowed": 65025,
+          "newly_excluded": 0
+        },
+        "first_witnesses": {
+          "multiple": {
+            "inputs": [
+              1,
+              1
+            ],
+            "examples": [
+              1,
+              2
+            ]
+          },
+          "newly_allowed": {
+            "inputs": [
+              1,
+              1
+            ],
+            "examples": [
+              2
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            1,
+            1
+          ],
+          "allowed": [
+            1,
+            2
+          ],
+          "reference": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "title": "Replica disagreement",
+      "finding": "no valid output for some inputs",
+      "different_pairs": 65280,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 256,
+          "multiple": 0,
+          "impossible": 65280,
+          "newly_allowed": 0,
+          "newly_excluded": 65280
+        },
+        "first_witnesses": {
+          "impossible": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": []
+          },
+          "newly_excluded": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": [
+              0
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            12,
+            14
+          ],
+          "allowed": [],
+          "reference": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "10",
+      "title": "All-or-nothing booking",
+      "finding": "no valid output for some inputs",
+      "different_pairs": 32640,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 32896,
+          "multiple": 0,
+          "impossible": 32640,
+          "newly_allowed": 0,
+          "newly_excluded": 32640
+        },
+        "first_witnesses": {
+          "impossible": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": []
+          },
+          "newly_excluded": {
+            "inputs": [
+              1,
+              0
+            ],
+            "examples": [
+              0
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            4,
+            3
+          ],
+          "allowed": [],
+          "reference": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "11",
+      "title": "Maintenance lock",
+      "finding": "no valid output for some inputs",
+      "different_pairs": 65025,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 511,
+          "multiple": 0,
+          "impossible": 65025,
+          "newly_allowed": 0,
+          "newly_excluded": 65025
+        },
+        "first_witnesses": {
+          "impossible": {
+            "inputs": [
+              1,
+              1
+            ],
+            "examples": []
+          },
+          "newly_excluded": {
+            "inputs": [
+              1,
+              1
+            ],
+            "examples": [
+              0
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            1,
+            1
+          ],
+          "allowed": [],
+          "reference": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "12",
+      "title": "Minimum service fee",
+      "finding": "no valid output for some inputs",
+      "different_pairs": 5020,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 491,
+          "multiple": 60025,
+          "impossible": 5020,
+          "newly_allowed": 0,
+          "newly_excluded": 5020
+        },
+        "first_witnesses": {
+          "impossible": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": []
+          },
+          "newly_excluded": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              0
+            ]
+          },
+          "multiple": {
+            "inputs": [
+              11,
+              11
+            ],
+            "examples": [
+              10,
+              11
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            8,
+            20
+          ],
+          "allowed": [],
+          "reference": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "13",
+      "title": "Both retries disabled",
+      "finding": "no valid output for some inputs",
+      "different_pairs": 1,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 65535,
+          "multiple": 0,
+          "impossible": 1,
+          "newly_allowed": 0,
+          "newly_excluded": 1
+        },
+        "first_witnesses": {
+          "impossible": {
+            "inputs": [
+              255,
+              255
+            ],
+            "examples": []
+          },
+          "newly_excluded": {
+            "inputs": [
+              255,
+              255
+            ],
+            "examples": [
+              255
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            255,
+            255
+          ],
+          "allowed": [],
+          "reference": [
+            255
+          ]
+        }
+      }
+    },
+    {
+      "id": "14",
+      "title": "Tied scores",
+      "finding": "no valid output for some inputs",
+      "different_pairs": 256,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 65280,
+          "multiple": 0,
+          "impossible": 256,
+          "newly_allowed": 0,
+          "newly_excluded": 256
+        },
+        "first_witnesses": {
+          "impossible": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": []
+          },
+          "newly_excluded": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              0
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            18,
+            18
+          ],
+          "allowed": [],
+          "reference": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "15",
+      "title": "Adjacent time slots",
+      "finding": "no valid output for some inputs",
+      "different_pairs": 32640,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 33150,
+          "multiple": 32131,
+          "impossible": 255,
+          "newly_allowed": 0,
+          "newly_excluded": 32640
+        },
+        "first_witnesses": {
+          "impossible": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": []
+          },
+          "newly_excluded": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": [
+              1
+            ]
+          },
+          "multiple": {
+            "inputs": [
+              0,
+              3
+            ],
+            "examples": [
+              1,
+              2
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            9,
+            10
+          ],
+          "allowed": [],
+          "reference": [
+            10
+          ]
+        }
+      }
+    },
+    {
+      "id": "16",
+      "title": "Match flag overflow",
+      "finding": "no valid output for some inputs",
+      "different_pairs": 256,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 65280,
+          "multiple": 0,
+          "impossible": 256,
+          "newly_allowed": 0,
+          "newly_excluded": 256
+        },
+        "first_witnesses": {
+          "impossible": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": []
+          },
+          "newly_excluded": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              1
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            4,
+            4
+          ],
+          "allowed": [],
+          "reference": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "17",
+      "title": "Pass expiry",
+      "finding": "unique but different",
+      "different_pairs": 256,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 65536,
+          "multiple": 0,
+          "impossible": 0,
+          "newly_allowed": 256,
+          "newly_excluded": 256
+        },
+        "first_witnesses": {
+          "newly_allowed": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              1
+            ]
+          },
+          "newly_excluded": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              0
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            12,
+            12
+          ],
+          "allowed": [
+            1
+          ],
+          "reference": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "18",
+      "title": "Refund recipient",
+      "finding": "unique but different",
+      "different_pairs": 65280,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 65536,
+          "multiple": 0,
+          "impossible": 0,
+          "newly_allowed": 65280,
+          "newly_excluded": 65280
+        },
+        "first_witnesses": {
+          "newly_allowed": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": [
+              1
+            ]
+          },
+          "newly_excluded": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": [
+              0
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            17,
+            42
+          ],
+          "allowed": [
+            42
+          ],
+          "reference": [
+            17
+          ]
+        }
+      }
+    },
+    {
+      "id": "19",
+      "title": "Retry default",
+      "finding": "unique but different",
+      "different_pairs": 1,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 65536,
+          "multiple": 0,
+          "impossible": 0,
+          "newly_allowed": 1,
+          "newly_excluded": 1
+        },
+        "first_witnesses": {
+          "newly_allowed": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              0
+            ]
+          },
+          "newly_excluded": {
+            "inputs": [
+              0,
+              0
+            ],
+            "examples": [
+              3
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            0,
+            0
+          ],
+          "allowed": [
+            0
+          ],
+          "reference": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "id": "20",
+      "title": "Two approvals",
+      "finding": "unique but different",
+      "different_pairs": 510,
+      "passed": true,
+      "report": {
+        "input_pairs": 65536,
+        "counts": {
+          "single": 65536,
+          "multiple": 0,
+          "impossible": 0,
+          "newly_allowed": 510,
+          "newly_excluded": 510
+        },
+        "first_witnesses": {
+          "newly_allowed": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": [
+              1
+            ]
+          },
+          "newly_excluded": {
+            "inputs": [
+              0,
+              1
+            ],
+            "examples": [
+              0
+            ]
+          }
+        },
+        "example": {
+          "inputs": [
+            1,
+            0
+          ],
+          "allowed": [
+            1
+          ],
+          "reference": [
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "controls": {
+    "equivalent_max": {
+      "input_pairs": 65536,
+      "counts": {
+        "single": 65536,
+        "multiple": 0,
+        "impossible": 0,
+        "newly_allowed": 0,
+        "newly_excluded": 0
+      },
+      "first_witnesses": {},
+      "example": {
+        "inputs": [
+          3,
+          5
+        ],
+        "allowed": [
+          5
+        ],
+        "reference": [
+          5
+        ]
+      }
+    },
+    "permitted_choice": {
+      "input_pairs": 65536,
+      "counts": {
+        "single": 256,
+        "multiple": 65280,
+        "impossible": 0,
+        "newly_allowed": 0,
+        "newly_excluded": 0
+      },
+      "first_witnesses": {
+        "multiple": {
+          "inputs": [
+            0,
+            1
+          ],
+          "examples": [
+            0,
+            1
+          ]
+        }
+      },
+      "example": {
+        "inputs": [
+          3,
+          5
+        ],
+        "allowed": [
+          3,
+          5
+        ],
+        "reference": [
+          3,
+          5
+        ]
+      }
+    }
+  },
+  "numpy_version": "2.3.5",
+  "oracle_sha256": "306a5d76eee615520b8dce8dde1636c640ce992956af112f165330f449ddbf76"
+}
