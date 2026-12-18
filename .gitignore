@@ -8,3 +8,9 @@ rerun-*.json
 .pytest_cache/
 .DS_Store
 /evaluation/portable/num/target/
+
+# Local builds
+build/
+dist/
+*.egg-info/
+/evaluation/wide/target/

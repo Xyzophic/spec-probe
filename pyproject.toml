@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spec-probe"
+version = "0.1.0"
+description = "Find concrete disagreements between implementations and their specifications"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/Xyzophic/spec-probe"
+
+[project.optional-dependencies]
+symbolic = ["z3-solver==4.13.3.0"]
+
+[project.scripts]
+spec-probe = "specprobe_cli.cli:main"
+
+[tool.setuptools]
+package-dir = {specprobe_cli = "."}
+packages = ["specprobe_cli.discovery", "specprobe_cli.native"]
+py-modules = [
+    "specprobe_cli.cli", "specprobe_cli.scan", "specprobe_cli.discover",
+    "specprobe_cli.rattle_probe", "specprobe_cli.spec_probe", "specprobe_cli.prove",
+    "specprobe_cli.symbolic",
+]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"specprobe_cli.native" = ["*.antt"]

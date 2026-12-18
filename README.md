@@ -1,12 +1,44 @@
 # Spec Probe
 
-**What can a program get away with while still obeying its specification?**
+**Catch changes that pass the written rules but break the intended behavior.**
+
+[Install 0.1.0](docs/install.md) · [Eight-week report](docs/research.md) · [Release notes](CHANGELOG.md)
 
 Two averaging functions can both obey the rule “stay between the inputs” and still disagree half the time. For 254 and 255, one returns 254 and the other 255. Should both answers be legal?
 
-Spec Probe finds concrete questions like this for reviewers. It works with small [Rattle](https://github.com/anthropics/rattle) functions, trusted standalone Rust functions and raw output tables from other languages. It compares behavior with a proposed rule, shows disagreements and lets a reviewer turn a decision into a repeatable check.
+Spec Probe finds concrete questions like this for reviewers. It works with small [Rattle](https://github.com/anthropics/rattle) functions, trusted standalone Rust functions and raw output tables from other languages. Its optional Z3 checker compares handwritten integer models up to 64 bits. Reviewers can turn a decision into a repeatable check.
 
 **Spec Probe is fully open source under [MIT](LICENSE).** We develop the whole project in public, including the engine, adapters, integrations, tests and research results. Every project feature is free to run locally without an account, paid tier or hosted service. Your source code and review decisions can stay on your machine.
+
+## Try it in a minute
+
+From the repository root, use Python 3.10+ to try an example with no dependencies.
+
+```sh
+python3 cli.py discover evaluation/cases/case07.rt
+```
+
+The alarm sounds above a limit. Its code and rule agree on all 65,536 input pairs. At exactly the limit, should it sound? Add `--expect 40 40 1` to make that decision executable. The check now exits 1 because both the code and the rule disagree with it.
+
+| What you have | Command | What it checks |
+| --- | --- | --- |
+| A small Rattle function | [discover](docs/discovery.md) | Infer behavior and ask about boundary cases |
+| A draft and an earlier Rattle rule | [compare](docs/rattle.md) | Find added or removed legal results |
+| Two Rust functions or byte tables | [scan](docs/portable.md) | Compare all byte pairs against a rule or requested change |
+| Integer models of a change | [symbolic](docs/symbolic.md) | Search for violations, ambiguity and changes in guarantees with Z3 |
+
+Use `python3 cli.py COMMAND` directly or [install](docs/install.md) the `spec-probe` command. The original standalone scripts below remain available.
+
+## Check a larger domain
+
+```sh
+python3 -m pip install -r requirements-symbolic.txt
+python3 cli.py symbolic demo/symbolic/guarantee.json --require-stable-contract
+```
+
+This example deliberately exits 1. The code still computes the smaller of a value and a cap. The new rule allows **any** value up to the cap. For a value and cap of 1 it now allows 0. An ordinary comparison of program outputs would see no change.
+
+[Model format and exit codes](docs/symbolic.md) · [Eight comparisons with compiled Rust](evaluation/wide/README.md) · [Five historical regressions](evaluation/history/README.md)
 
 ## Check the scope of a change
 
@@ -95,15 +127,22 @@ python3 -m unittest discover -s tests
 python3 run_suite.py
 python3 run_discovery.py
 python3 run_portable.py
+python3 run_wide.py --replay
+python3 run_history.py
+python3 run_coverage.py
 ```
 
 The portable replay checks saved expressions against output hashes. The 12 discovery cases check behavior inferred from code against independently prepared output hashes and counts. The separate 20 exercises include conflicting rules, missing constraints and changes to existing behavior. Each has a reference policy and a human review question written in advance. A separate NumPy implementation can cross-check the finite model with `python3 run_suite.py --cross-check`.
 
 [Benchmark guide](docs/benchmark.md) · [Case report](docs/Week-One-Results.pdf) · [All 20 cases](examples.json) · [Results](results/summary.csv)
 
+The [blind AI reviews](evaluation/blind/README.md) and [fresh coverage cases](evaluation/coverage/README.md) measure different things. Both AI sessions made every decision correctly, with and without hints. On the fresh set, the first generated example exposed four of six faulty rules. Two remained hidden even with extra tie checks.
+
 ## Current limits
 
-The input domain is two unsigned bytes, with one output byte. Rust Boolean results are encoded as 0 or 1. `scan.py` observes each input once and assumes deterministic, independent calls. `rattle_probe.py` compares clauses on explicitly total functions. `discover.py` reads one small function with optional `ensures` and up to two nested conditionals. It can propose a rule even when none is written. The finite model cannot establish termination, effects or human intent.
+The Rattle and portable input domain is two unsigned bytes, with one output byte. Rust Boolean results are encoded as 0 or 1. `scan.py` observes each input once and assumes deterministic, independent calls. `rattle_probe.py` compares clauses on explicitly total functions. `discover.py` reads one small function with optional `ensures` and up to two nested conditionals. It can propose a rule even when none is written. The finite model cannot establish termination, effects or human intent.
+
+The separate symbolic checker handles one to six unsigned inputs of 8, 16, 32 or 64 bits. The solver reasons about supplied formulas. The connection to compiled code is sampled in the wide benchmarks. A pass cannot certify an arbitrary codebase or establish that the rule captures intent.
 
 With [AnTT built](native/README.md), add `--native "$RATTLE"` to a `discover.py` command. Both kernels check a possible reference machine execution returning the prediction for each input. This leaves other executions and the production compiler outside the claim. For the original 20 exercises the native check covers all allowed results at one selected input per draft and reference. The full counts come from the Python model.
 
