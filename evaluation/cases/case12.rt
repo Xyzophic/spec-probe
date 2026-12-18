@@ -1,0 +1,6 @@
+#[total]
+pub fn idle_color(shade: u8, background: u8) -> u8
+    ensures { ((shade ≡ 0) ⊎ (result ≡ shade)) × ((0 < shade) ⊎ (result < background)) }
+{
+    if shade == 0 { if background >= 1 { 0 } else { 255 } } else { shade }
+}

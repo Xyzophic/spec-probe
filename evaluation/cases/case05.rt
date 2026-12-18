@@ -1,0 +1,5 @@
+#[total]
+pub fn display_band(reading: u8, ceiling: u8) -> u8
+{
+    if reading > ceiling { 2 } else { if reading == 0 { 0 } else { 1 } }
+}

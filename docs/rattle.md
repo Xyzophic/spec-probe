@@ -1,5 +1,9 @@
 # Rattle integration
 
+## Choose a reader
+
+Use [discovery](discovery.md) to infer a rule from one small function, question a boundary or replay an example. It accepts an optional postcondition and checks the body. Use the comparison command below to compare written clauses against each other, including the pinned maximum helper. That command skips bodies.
+
 ## What has been tested
 
 Spec Probe read the top-level `max` declaration in the [upstream library](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/separate/a/src/lib.rt) at revision `3237c1496bb7566637d2bacf51c67d8c984d4e56`. It checks the identity of the [helper file](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/separate/a/specs/Lib.antt) before modeling the known helper as mathematical maximum. Any byte change to that file, including line endings, stops the comparison.
@@ -17,7 +21,7 @@ python3 rattle_probe.py demo/exact.rt --function max --baseline "$SOURCE" --requ
 python3 rattle_probe.py demo/loose.rt --function max --baseline "$SOURCE"
 ```
 
-The reader accepts a single top-level function of the chosen name with an explicit `#[total]`, optional `#[inline]`, optional `pub`, two named `u8` arguments, a `u8` result and one `ensures` clause. Argument names are mapped to x and y by position. See [the engine](../spec_probe.py) for the expression grammar. A file can include other functions. Nested block comments and line comments are stripped before scanning.
+The comparison reader accepts a single top-level function of the chosen name with an explicit `#[total]`, optional `#[inline]`, optional `pub`, two named `u8` arguments, a `u8` result and one `ensures` clause. Argument names are mapped to x and y by position. See [the engine](../spec_probe.py) for the expression grammar. A file can include other functions. Nested block comments and line comments are stripped before scanning.
 
 Use simple source files. The reader does not implement the full Rattle grammar, name resolution, macro expansion, build configuration or type checking. It rejects quoted strings and lifetimes anywhere in a file, preconditions on the chosen function, extra contracts and unknown helpers. Only the pinned `specs.larger x y` is modeled. The scanner is suitable for demonstrations with reviewed inputs. Use the upstream compiler to establish that a source file is valid.
 

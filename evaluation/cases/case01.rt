@@ -1,0 +1,6 @@
+#[total]
+pub fn cooling_mode(heat: u8, fan: u8) -> u8
+    ensures { ((heat < 80) × (result ≡ fan)) ⊎ ((80 ≤ heat) × (result ≡ 255)) }
+{
+    if heat >= 80 { 255 } else { fan }
+}

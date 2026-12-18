@@ -1,0 +1,6 @@
+#[total]
+pub fn stamp(tag: u8, payload: u8) -> u8
+    ensures { (tag ≡ 0) ⊎ (result ≡ payload) }
+{
+    if tag != 0 { payload } else { 0 }
+}

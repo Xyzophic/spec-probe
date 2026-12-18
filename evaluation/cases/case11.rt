@@ -1,0 +1,6 @@
+#[total]
+pub fn route_marker(code: u8, port: u8) -> u8
+    ensures { ((code < 255) × (result ≡ code)) ⊎ ((code ≡ 255) × ((result ≡ 0) ⊎ (result ≡ port))) }
+{
+    if 255 == code { 1 } else { code }
+}

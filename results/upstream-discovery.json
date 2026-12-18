@@ -1,0 +1,85 @@
+{
+  "boundaries": [],
+  "counts": {
+    "ambiguous": 65280,
+    "impossible": 0,
+    "unconstrained": 256,
+    "violations": 0
+  },
+  "declared": "ensures { result ≤ limit }",
+  "expectations": [],
+  "explicit_total": false,
+  "function": "at_most",
+  "inferred": "ensures { ((value < limit) × (result ≡ value)) ⊎ ((limit ≤ value) × (result ≡ limit)) }",
+  "input_pairs": 65536,
+  "native": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "9477ec33ad52996be6a7e872069630bb512415e1e68113f76210e871484ddd1b",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "5ef56c57ce5afadfddb668422040cf992d5e758eca34bd031ddca274578b377f",
+      "Prediction": "3465d7cbc0fef6a3ecee3353053c96cd9a1b83a01af42ddb708c1849a93c099d",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "3465d7cbc0fef6a3ecee3353053c96cd9a1b83a01af42ddb708c1849a93c099d",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "bc1c315b4aaf5e8225cbc0f943ac34f1904ebc680a1a57fb9285d15220386430",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.ambiguity": "c3670cc8734049fa49b8ab13da18b68005529f1d38f530082736ced47500ba11",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.conforms": "b8562fec60345299e372c63f596910abe49097c7d16994514797111717ace4db",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "outputs_sha256": "a5d76f566dffc7be241cc55d80478e845c1aa0e73c58c8c27d9d5a252bb559e0",
+  "parameters": [
+    "value",
+    "limit"
+  ],
+  "review": [
+    {
+      "allowed_count": 3,
+      "allowed_examples": [
+        0,
+        1,
+        2
+      ],
+      "inputs": [
+        1,
+        2
+      ],
+      "kind": "ambiguity",
+      "observed": 1,
+      "policies": {
+        "0": 0,
+        "limit": 2,
+        "min(value, limit)": 1
+      }
+    }
+  ],
+  "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+  "source_sha256": "bc1c315b4aaf5e8225cbc0f943ac34f1904ebc680a1a57fb9285d15220386430",
+  "status": "flexible",
+  "valid_simple_policies": [
+    "limit",
+    "min(value, limit)",
+    "0"
+  ]
+}

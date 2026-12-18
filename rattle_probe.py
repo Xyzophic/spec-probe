@@ -20,26 +20,31 @@ SIGNATURE = re.compile(
 
 
 def strip_comments(text):
-    """Remove line and nested block comments. Reject literals outside this subset."""
+    """Blank comments without shifting source positions. Reject unsupported literals."""
     parts = []
     i = depth = 0
     while i < len(text):
         if not depth and text.startswith("//", i):
-            i = text.find("\n", i)
-            if i < 0:
-                break
+            end = text.find("\n", i)
+            if end < 0:
+                end = len(text)
+            parts.append(" " * (end - i))
+            i = end
         elif text.startswith("/*", i):
             depth += 1
-            parts.append(" ")
+            parts.append("  ")
             i += 2
         elif depth and text.startswith("*/", i):
             depth -= 1
+            parts.append("  ")
             i += 2
         else:
             if not depth:
                 if text[i] in ('"', "'", "`"):
                     raise ValueError("Quoted literals and lifetimes are outside the reader's subset.")
                 parts.append(text[i])
+            else:
+                parts.append(" ")
             i += 1
     if depth:
         raise ValueError("Unterminated block comment.")

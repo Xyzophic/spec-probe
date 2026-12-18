@@ -38,7 +38,7 @@ def tools(root):
     return binaries
 
 
-MODULES = ("Mir", "Extract", "Source", "Max", "Machine")
+MODULES = ("Mir", "Extract", "Source", "Max", "Prediction", "Machine")
 THEOREMS = (
     "Max.outlier", "Max.repair", "Max.gap", "Source.source_contract", "Source.lowered",
     "Machine.returns_max", "Machine.verified_example",
@@ -49,7 +49,7 @@ LIMITS = ["-j", "2", "--process-memory", "2800MiB", "--step-limit", "4000000000"
 
 def source_bytes(data):
     if not data or len(data) > 4096:
-        raise ValueError("Expected a small, nonempty max demo")
+        raise ValueError("Expected a small, nonempty Rattle source file")
     return ("from RattleReference.Prelude use Text, [], ◌∷◌\n\n"
             "abbrev pub source : Text\nsource = [ " + ", ".join(map(str, data)) + " ]\n")
 
@@ -71,6 +71,12 @@ def generate(src, exact, loose, fixtures):
              "Examples": examples.render(fixtures)}
     for name in MODULES:
         files[name] = (HERE / "native" / f"{name}.antt").read_text(encoding="utf-8")
+    # Share the lowering and execution proofs with the discovery checker.
+    # AnTT requires all imports to precede all declarations.
+    for name, prefix in (("Source", "Lower"), ("Machine", "Execution")):
+        shared = (HERE / "native" / f"{prefix}.antt").read_text(encoding="utf-8")
+        imports, definitions = files[name].split("-- shared proof", 1)
+        files[name] = imports + shared + definitions
     files["Lib"] = "".join(f"pub mod {name}\n" for name in files)
     src.mkdir()
     for name, text in files.items():
@@ -90,13 +96,13 @@ def require_success(proc):
     return proc.stdout
 
 
-def verdict(output):
+def verdict(output, theorems=THEOREMS):
     if not output.rstrip().endswith("\npassed") or not all(
             f"kernel: {name}\n" in output for name in ("new", "proved")):
         raise RuntimeError("Missing two-kernel verdict")
     statements = dict(re.findall(
         r'-- content hash of the statement of "specprobe\.([^"]+)": ([0-9a-f]{64})', output))
-    if set(statements) != set(THEOREMS) or output.count("axioms: none") != len(THEOREMS):
+    if set(statements) != set(theorems) or output.count("axioms: none") != len(theorems):
         raise RuntimeError("The kernel report lacks a requested axiom-free theorem")
     return statements
 

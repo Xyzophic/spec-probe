@@ -1,0 +1,427 @@
+{
+  "case01.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "b82dd4a38b52ecd88d08dedbc0d43c5e483b5bb93e73e2a6faa833bc08e23025",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "7d86d1ba9e8dd0b80b2044ce2d572e9141f7f1f5911971527da802c5e3113098",
+      "Prediction": "e19616ecfbf48c1513016b0e324d5a35a934a534338518c56be6f135a00060f4",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "e19616ecfbf48c1513016b0e324d5a35a934a534338518c56be6f135a00060f4",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "514edbb8359aaa43fe306a723e1c1cbc8963458ffb2c658c315a20b3a0dd84d9",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.conforms": "b8562fec60345299e372c63f596910abe49097c7d16994514797111717ace4db",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case02.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "e9624053731aa2259d4e4aced7d287131499a48df319cd874e5cf52ff288f584",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "c098af5f90f0280202ab51fa26d8c6dbc2887623654e7c7840d3a9566e56f555",
+      "Prediction": "809fa0bba448efb1f953b9f3861e07771c02c8e7d95c3cd96c7f3aad57c6d551",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "809fa0bba448efb1f953b9f3861e07771c02c8e7d95c3cd96c7f3aad57c6d551",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "71d9f67787cf8efc49057521276d9b777176187936ec574521d426e102cded31",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.ambiguity": "c9341c7bee3f333cf324949f33b100a355d78a674bc3af333327ba390998fd52",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.conforms": "b8562fec60345299e372c63f596910abe49097c7d16994514797111717ace4db",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case03.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "b5958d6598b9cd15e6143ed287555c268da0be0867bc128f3e24d03ad0bcdfca",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "e311bd35d97643dea531007df9fcad9be839b28bf67b0377ca558f23332e435e",
+      "Prediction": "82bc80209971b82d12af98292f4cf44175ed838c85459ee370dba7b2898b1873",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "82bc80209971b82d12af98292f4cf44175ed838c85459ee370dba7b2898b1873",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "9ea025dd11801968a2342a0deb88f8bd21cad8cadbb3ed24ccef7f4157d619e2",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.impossible": "c98d701c081358125f431e4c78bafb1b3aeccf0d8ad5863373e95a56e05dfc60",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case04.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "ead6931f9a887cd67f73418a8dcd97048deadf3aca5ab77dab6b385386a2ac3a",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "9e1c13e19b094837b80f2979b28b5e8f0a546f37427de5eee22f6d0247ef1ca4",
+      "Prediction": "bc1b42601fe5c2b258043b44380aaa6c8a76dc340c3c119af9f92ef8ff262632",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "bc1b42601fe5c2b258043b44380aaa6c8a76dc340c3c119af9f92ef8ff262632",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "dae1698c4a6fe35bbc9b9967c646bf893fb650819c1432269dd3e1ca06502c68",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.violation": "89ec31c1b0bc829f54912217468164f76512845baace143ea0d1ed02fd26eb95",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case05.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "305f9f3dc2c06b02ccfff654838c907944251174c53b758e50a59c2c1f2ad6da",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "be95692699cd1014b82f6652a606d825f1a7914b90d7abc3a117941aea1d3515",
+      "Prediction": "7e140e71aafb57a61686667445b1d21948f9e4c00b04e58aeadc351f6b6fd516",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "7e140e71aafb57a61686667445b1d21948f9e4c00b04e58aeadc351f6b6fd516",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "a69e81fdf55ed48539bf837ee9a763d6c93b1aeff3ba1cef2ce20af40f1142b9",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case06.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "ed951f831f152417940fcfe1662ca274e8a3015b75bfad0acd1bcd08cf3ac6fc",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "65c80ea86e055ec6bed87978d36c8d0a0331929c216f1ec0faab4ce7871787f6",
+      "Prediction": "46fb858d67604915ee8b802581e753076428b0a310f343ab6ea5e2d12a2f5fd6",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "46fb858d67604915ee8b802581e753076428b0a310f343ab6ea5e2d12a2f5fd6",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "e5bded11d07d1ac5864a6260471dbb54e90df98dd8f7bde95aeebaa5c06ba385",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.ambiguity": "d58c9dced3a72c97550afcdd98187f0880e100e9bc94002780e23e47cfcae00b",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.conforms": "b8562fec60345299e372c63f596910abe49097c7d16994514797111717ace4db",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case07.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "b6a0234d5a39fc482fe7680c62edd9467c7c69f53e024f2ba93b0e043f7d5df0",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "a25a3ae9c433e01604ae8298424856cbdcd3c45cfc946a906a186eec487ebca9",
+      "Prediction": "970cbb7174297f29160e4799f24e212cd668268d2c3dda13ada4f073b9be828c",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "970cbb7174297f29160e4799f24e212cd668268d2c3dda13ada4f073b9be828c",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "a811c1c5982b2bc134fd5311e697f5992ae69253c720c5b253158435a96f20bc",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.conforms": "b8562fec60345299e372c63f596910abe49097c7d16994514797111717ace4db",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case08.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "90c69bb538d5aa3aa13569c92cf179acf901fb7fb8b054d399726eaee9812a3f",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "eeab776ad41db1260582834bfce44e5a33cd9983ae40e677b00e2a8182c0c7e4",
+      "Prediction": "d9799e880c1bf0eac237d2edcc0ef73810027a44fac5e75dc230b3fcc4b0d2c7",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "d9799e880c1bf0eac237d2edcc0ef73810027a44fac5e75dc230b3fcc4b0d2c7",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "4cef78ec9f5332e851ba289f3451e438d6793fc69f4219ee836fbdd1e40b2eb1",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.ambiguity": "97e5187155c007596ed5da224ac0b1069e5bbf069d97713ff09d938f3b5de786",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.conforms": "b8562fec60345299e372c63f596910abe49097c7d16994514797111717ace4db",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case09.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "884d0d615ffa4335907f7b05e1f378473eb4941852977b85971d41ce933eae33",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "b65af61948dc862aa665476f05731e43ca9b65212516ebb0313a14a609fa6ed8",
+      "Prediction": "bb2cc70c1570c6ea5300c58f256933a7e557f90a788915ee3c32c64c85323a88",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "bb2cc70c1570c6ea5300c58f256933a7e557f90a788915ee3c32c64c85323a88",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "84246e48b567e3a5c91ded93fd9c5e8a9da33970426cd23bfda84d8120491d6c",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.ambiguity": "5f9feccfe84f0c2b328aa6acd51e3ceb1048c14b162ef8400588808d11b75f8e",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.impossible": "c98d701c081358125f431e4c78bafb1b3aeccf0d8ad5863373e95a56e05dfc60",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case10.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "eb59406f7277e0546a4927649295259a3855c1230462e99c3483d3a6b2e61762",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "5fc964c8dae36f42f66eac42d85bfa26dae45657fd1ef0a6baeceb5ac267a823",
+      "Prediction": "1fc37cd3351a60bbf17cc745fa806bfa20ca2620fb5463e583619f6228bc2c82",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "1fc37cd3351a60bbf17cc745fa806bfa20ca2620fb5463e583619f6228bc2c82",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "b94b1b96203067ff43fb9c560f0d436424eaf543306533f3d7c91ada5deb60f7",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.conforms": "b8562fec60345299e372c63f596910abe49097c7d16994514797111717ace4db",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case11.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "d115ffd9bcb8c760dc6938754f6dbe80e02c5c78ab0eab71964dc4bd61a8bdbb",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "a5c9f2389398dcfdf4591d50cf3209613d3a9710a5d187e6b5004e4ae1421da7",
+      "Prediction": "5ddf6f8932c0a9679eec9cefdd40bc7661954854be36161b7691ba1ad0ef4876",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "5ddf6f8932c0a9679eec9cefdd40bc7661954854be36161b7691ba1ad0ef4876",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "c06fc871860e71f13772dd7aef547c4fca70784d273a0ec672ddc3bbec5d60dd",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.ambiguity": "1e8702f51083da87e6dd62fc3301c883993a754b4f673a008cf777550a968e8d",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.violation": "484d7238f38aa16c3b89dd5b20708089522a8ad70d0d42c97675f2dadba5acf9",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  },
+  "case12.rt": {
+    "all_executions_proved": false,
+    "axioms": [],
+    "extensions": [
+      "nat",
+      "char",
+      "string"
+    ],
+    "generated_module_sha256": {
+      "Bytes": "e1256abe5211145b5b5d2ebd5bcaa7e6dd1fa12edb578ee72572e225dcdb27b9",
+      "Lib": "99f8fe83347bb0fdbd4e28b30a806d0f5d2f289db6b22184db0040ac2cfc5d49",
+      "Machine": "d35e07d0bbe1a723912f7310c9f8b84e9a5ba0119b30cd52a461c9a5570f47d3",
+      "Mir": "a10730ff561d96eaa7ffbb7800bf40c028f3ca2cc53a75d4e2e7e2e664961ae4",
+      "Prediction": "ad2708d3edc10e54e5384f5729f9e5a3eec0c3139daa22f13e30790221a12ff9",
+      "Source": "808b1e2e8ef35d3ba33b33e444ff83f516bc40cc0c8dd70adad92ea8a3d6d24e"
+    },
+    "input_pairs": 65536,
+    "kernel_checks": [
+      "new",
+      "proved"
+    ],
+    "prediction_sha256": "ad2708d3edc10e54e5384f5729f9e5a3eec0c3139daa22f13e30790221a12ff9",
+    "production_compiler_run": false,
+    "rattle_revision_used_for_reference": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "scope": "Every u8 pair has a possible Rattle MIR execution returning the predicted byte.",
+    "source_sha256": "8aa48ebe3d37c565d0f5ba8ac2168b7b66904bd23902e2a5cf91bb5abab3b156",
+    "statement_hashes": {
+      "Machine.returns_prediction": "3a915cf6f4011925df37ab154af65e22fdb0d4284bd5d2435d69dc43dd2d9c8a",
+      "Machine.verified_prediction": "a39c1593694af301fd1367cb8e3a76f69aeec222c1c056146aa983abbd1cf6b3",
+      "Prediction.ambiguity": "8828caf0a4934976e4037303a0bc5bf51daa4386dee0d7f5e1e4cfec007fcb50",
+      "Prediction.characterizes": "0f792cd20d83fe98d5a60d5d05a2fa3c88c36eaafc5bc6fc133ca7939aa8fced",
+      "Prediction.impossible": "c98d701c081358125f431e4c78bafb1b3aeccf0d8ad5863373e95a56e05dfc60",
+      "Source.lowered": "3d92889e2b3b527b12d72124c0751f9e4e5fa89c59786ab9b430ea9adbb827cb"
+    },
+    "wrong_prediction": "TypeMismatch in b0"
+  }
+}

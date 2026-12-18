@@ -1,0 +1,6 @@
+#[total]
+pub fn window_pick(start: u8, finish: u8) -> u8
+    ensures { ((start ≤ result) × (result ≤ finish)) ⊎ ((finish ≤ result) × (result ≤ start)) }
+{
+    start
+}

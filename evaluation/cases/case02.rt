@@ -1,0 +1,6 @@
+#[total]
+pub fn mix_channel(dry: u8, wet: u8) -> u8
+    ensures { (result ≡ dry) ⊎ (result ≡ wet) }
+{
+    if 0 == wet { dry } else { wet }
+}

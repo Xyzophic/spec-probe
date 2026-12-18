@@ -1,0 +1,6 @@
+#[total]
+pub fn reverse_code(first: u8, last: u8) -> u8
+    ensures { ((first ≡ 255) × (result ≡ last)) ⊎ ((first < 255) × (result ≡ first)) }
+{
+    if first > 253 { last } else { first }
+}

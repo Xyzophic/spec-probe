@@ -1,0 +1,5 @@
+-- Fixed prediction for the worked maximum example. Discovery supplies its own.
+from Prim.Native.Nat use max, ℕ
+
+abbrev pub predict : ℕ → ℕ → ℕ
+predict x y = max x y

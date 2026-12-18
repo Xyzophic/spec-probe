@@ -1,0 +1,146 @@
+[
+  {
+    "file": "case01.rt",
+    "purpose": "Force maximum cooling from the overheat threshold onward.",
+    "intent": "Use fan until heat reaches 80. From 80 upward always return 255.",
+    "counts": {
+      "unconstrained": 0,
+      "ambiguous": 0,
+      "impossible": 0,
+      "violations": 0
+    },
+    "outputs_sha256": "845e9f971b2a198bd172ea0afc2cfccda5db072f34f869b8ffa1edb5362cd1a0"
+  },
+  {
+    "file": "case02.rt",
+    "purpose": "Use the wet signal except when it is missing.",
+    "intent": "A zero wet sample means missing. Only then should dry replace wet.",
+    "counts": {
+      "unconstrained": 0,
+      "ambiguous": 65280,
+      "impossible": 0,
+      "violations": 0
+    },
+    "outputs_sha256": "cd7de5e8b36156545f96b9b7a96a906dca806bc69f5d7683ae5a48a6d4a3a387"
+  },
+  {
+    "file": "case03.rt",
+    "purpose": "Choose a destination distinct from the current node.",
+    "intent": "Use destination when different. Otherwise send to node 0 unless source is already 0, in which case use node 1.",
+    "counts": {
+      "unconstrained": 0,
+      "ambiguous": 0,
+      "impossible": 256,
+      "violations": 0
+    },
+    "outputs_sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2"
+  },
+  {
+    "file": "case04.rt",
+    "purpose": "Substitute the backup code only for the reserved code.",
+    "intent": "Keep every first value through 254. Only 255 selects last.",
+    "counts": {
+      "unconstrained": 0,
+      "ambiguous": 0,
+      "impossible": 0,
+      "violations": 255
+    },
+    "outputs_sha256": "3a17b848bf4dc542e42a3f490a7aed0828678b88ceb8a6f9948f9d78a8e5e30e"
+  },
+  {
+    "file": "case05.rt",
+    "purpose": "Show whether a reading is zero, within limits or above a ceiling.",
+    "intent": "Use 0 for zero, 2 for readings above the ceiling, and 1 for the rest.",
+    "counts": {
+      "unconstrained": 65536,
+      "ambiguous": 65536,
+      "impossible": 0,
+      "violations": 0
+    },
+    "outputs_sha256": "dd6863412f79a582a6c48e7c38b0b7cc5fddecbc9643fa17a24f0436d65e4a2e"
+  },
+  {
+    "file": "case06.rt",
+    "purpose": "Permit implementers to choose any sample from a reversible interval.",
+    "intent": "Every value between the endpoints inclusive is deliberately legal, in either order.",
+    "counts": {
+      "unconstrained": 2,
+      "ambiguous": 65280,
+      "impossible": 0,
+      "violations": 0
+    },
+    "outputs_sha256": "173444ecfa293433329a333289983a665c481d913e9fd1c2778b55380ca4dd31"
+  },
+  {
+    "file": "case07.rt",
+    "purpose": "Raise an alarm as soon as the measured level reaches the limit.",
+    "intent": "Return 1 when level is at least limit, including equality. Otherwise return 0.",
+    "counts": {
+      "unconstrained": 0,
+      "ambiguous": 0,
+      "impossible": 0,
+      "violations": 0
+    },
+    "outputs_sha256": "6ff65b9917a934918a23a1e99d938c94437c521a7cb05c9bbcfd0e74a3e2f4d2"
+  },
+  {
+    "file": "case08.rt",
+    "purpose": "Strip the payload from untagged records.",
+    "intent": "Untagged records must return 0. Preserve the payload of every tagged record.",
+    "counts": {
+      "unconstrained": 256,
+      "ambiguous": 256,
+      "impossible": 0,
+      "violations": 0
+    },
+    "outputs_sha256": "c374ab6f1122866fa4e08bc0e04166f9f6f102313af1d394a18336dbae760cb1"
+  },
+  {
+    "file": "case09.rt",
+    "purpose": "Pick the brightest permitted tone without forcing an impossible increase.",
+    "intent": "Use fallback if brighter, else use 0 to signal that no brighter option exists.",
+    "counts": {
+      "unconstrained": 0,
+      "ambiguous": 32385,
+      "impossible": 32896,
+      "violations": 0
+    },
+    "outputs_sha256": "db3665f0cccd28b3aa3954ed2ff62bff4286cfffebf3e817b86463f0e0bdcc2a"
+  },
+  {
+    "file": "case10.rt",
+    "purpose": "Encode key absence, key present with open latch, and key present with closed latch.",
+    "intent": "A zero key always gives 0. A positive key gives 1 with a zero latch and 2 otherwise.",
+    "counts": {
+      "unconstrained": 0,
+      "ambiguous": 0,
+      "impossible": 0,
+      "violations": 0
+    },
+    "outputs_sha256": "d022d9daae91392ed46ff3a277bd2c21619522fedf997fdb90d3b2c1688b5108"
+  },
+  {
+    "file": "case11.rt",
+    "purpose": "Forward standard codes and replace the escape code with either the port or zero.",
+    "intent": "Preserve codes below 255. At 255 the only intentionally permitted outputs are the port and 0.",
+    "counts": {
+      "unconstrained": 0,
+      "ambiguous": 255,
+      "impossible": 0,
+      "violations": 255
+    },
+    "outputs_sha256": "db8a80875b2305f5570d6041fa92552c90d54ad34924618e2a051041dba6c82b"
+  },
+  {
+    "file": "case12.rt",
+    "purpose": "Retain nonzero shades and use a darker idle color for zero shade.",
+    "intent": "Keep a positive shade. For zero shade any darker color is acceptable. Where background is also zero, use the reserved color 255.",
+    "counts": {
+      "unconstrained": 0,
+      "ambiguous": 254,
+      "impossible": 1,
+      "violations": 0
+    },
+    "outputs_sha256": "9f07323d796a141e84838ca99ab05410330c54031540299e0d74aba85fc2bb53"
+  }
+]

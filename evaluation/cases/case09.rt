@@ -1,0 +1,6 @@
+#[total]
+pub fn palette(tone: u8, fallback: u8) -> u8
+    ensures { (tone < result) × (result ≤ fallback) }
+{
+    if tone < fallback { fallback } else { 0 }
+}

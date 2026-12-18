@@ -5,30 +5,9 @@ from std.Bool use cond
 from specprobe.Contracts use exact
 from specprobe.Extract use Input, Program, lhs, rhs, select, program
 from std.Option use Option, none, some
-use Rattle.syntax.specs.AnttText as AnttText
-use Rattle.syntax.specs.Characters as Characters
-use Rattle.syntax.specs.Grammar.Expressions as Expressions
-use Rattle.syntax.specs.Grammar.Items as Items
-use Rattle.syntax.specs.Grammar.Patterns as Patterns
-use Rattle.syntax.specs.Grammar.Types as Types
-use Rattle.syntax.specs.Grammar as Grammar
-use Rattle.syntax.specs.Hints as Hints
-use Rattle.syntax.specs.Input as TokensInput
-use Rattle.syntax.specs.ItemText as ItemText
-use Rattle.syntax.specs.Literals as Literals
-use Rattle.syntax.specs.Lookahead as Lookahead
-use Rattle.syntax.specs.Notation as Notation
-use Rattle.syntax.specs.Operators as Operators
-use Rattle.syntax.specs.Tokens as Tokens
-
-from Rattle.limits.specs.TheConstants use DEFAULT_MACRO_DEPTH, DEFAULT_SEARCH_DEPTH, DEFAULT_TYPE_DEPTH
-from RattleReference.Program.Crates use compile_crate
-from RattleReference.Program.Linking use no_crates
-from RattleReference.Prelude use List, Text, Result, [], pure, text, ◌>>=◌, ◌∷◌
-from RattleReference.Encoding.BuiltIn use Definition, of_code
-from specprobe.Bytes use source
-from std.Path use refl, ◌≡◌
 from specprobe.Mir use max_function
+
+-- shared proof
 
 abbrev value : Input → ℕ → ℕ → ℕ
 value lhs left right = left
@@ -45,56 +24,9 @@ satisfies none = ⊥
 satisfies (some p) = (left right : ℕ) → left < 256 → right < 256 →
     (run p left right < 256) × exact left right (run p left right)
 
--- Open the upstream grammar so the kernel can reduce the concrete file to the
--- selected operands. This only changes what computes during the proof.
-unfolding read_source = (
-    AnttText.literal_len, AnttText.antt_step, AnttText.close_antt, AnttText.antt_len,
-    Characters.is_forbidden, Characters.has_forbidden, Expressions.suffix, Expressions.operator,
-    Expressions.statement, Expressions.block, Expressions.arm, Expressions.labeled,
-    Expressions.any_block_like, Expressions.field_value, Expressions.path_expr,
-    Expressions.clause, Expressions.clauses, Expressions.pattern_parameter, Expressions.closure,
-    Expressions.keyword_expr, Expressions.primary, Expressions.borrow, Expressions.unary,
-    Items.attribute, Items.attributes, Items.generic, Items.generics, Items.predicate,
-    Items.predicates, Items.parameter, Items.visibility, Items.named_field, Items.tuple_field,
-    Items.fields, Items.variant, Items.any_import, Items.impl, Items.ghost_use,
-    Items.declaration, Items.item, Patterns.pat, Patterns.field_pat, Patterns.literal_pat,
-    Patterns.path_pat, Patterns.any_alternative, Types.binder, Types.bound, Types.bounds,
-    Types.argument, Types.path, Types.array_length, Types.any_type, Grammar.within, Grammar.file,
-    Grammar.body, Grammar.expansion, Hints.after_bracket, Hints.after_hint, Hints.after_hints,
-    Hints.hints_len, Hints.at_hinted_call, TokensInput.prepend, TokensInput.joined, TokensInput.size,
-    TokensInput.drop_bytes, TokensInput.take_bytes, TokensInput.front, TokensInput.upcoming, TokensInput.past_trivia,
-    TokensInput.has_token, TokensInput.opens, TokensInput.closes, TokensInput.close_piece, TokensInput.close_pieces,
-    TokensInput.group_len, ItemText.after_item, ItemText.item_len, Literals.digit_value,
-    Literals.digits_end, Literals.append_digits, Literals.integer_value,
-    Literals.underscores_end, Literals.decimal_value, Literals.byte_value, Literals.from_raw,
-    Literals.raw_text, Literals.literal_value, Lookahead.same_kind, Lookahead.second_is,
-    Lookahead.at_word, Lookahead.at_byte, Lookahead.closure_is_second,
-    Lookahead.continues_braced_call, Lookahead.starts_braced_call, Notation.repeat,
-    Notation.extend, Operators.precedence, Tokens.is_word_byte, Tokens.word_end,
-    Tokens.word_token, Tokens.decimal_end, Tokens.number_len, Tokens.closing_quote,
-    Tokens.quoted, Tokens.hash_count, Tokens.starts_raw, Tokens.closing_raw, Tokens.raw_string,
-    Tokens.may_be_raw, Tokens.starts_raw_name, Tokens.closing_slash, Tokens.block_len,
-    Tokens.punctuation_token, Tokens.is_wide, Tokens.wide_len, Tokens.first_token,
-    Tokens.starts_comment, Tokens.after_trivia, Tokens.skip_trivia, Tokens.after_comment,
-    Tokens.unit_len, Tokens.close_braces, Tokens.is_opener, Tokens.is_closer,
-    Tokens.close_brackets
-)
-
 pub source_contract : satisfies program
 unfolding read_source
 source_contract left right hl hr = grind_qf
-
-
--- The reference compiler independently checks and lowers these same bytes.
--- Reserve crate zero for an empty core. This standalone function uses only
--- primitives. Its library occupies ID 1 and the function occupies ID 2.
-abbrev pub lower : Text → Result (List Definition)
-lower bytes = do
-    let empty = no_crates (record { max_type_depth = DEFAULT_TYPE_DEPTH })
-        (record { search_depth = DEFAULT_SEARCH_DEPTH; max_macro_depth = DEFAULT_MACRO_DEPTH })
-    core ← compile_crate empty (record { name = text "core"; dependencies = []; files = [ ([], []) ] })
-    crate ← compile_crate core (record { name = text "specprobe"; dependencies = []; files = [ ([], bytes) ] })
-    pure crate.definitions
 
 pub lowered : lower source ≡ pure [ of_code 2 max_function ]
 unfolding read_source

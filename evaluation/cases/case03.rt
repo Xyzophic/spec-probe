@@ -1,0 +1,6 @@
+#[total]
+pub fn handover(source: u8, destination: u8) -> u8
+    ensures { (result ≡ destination) × ((result < source) ⊎ (source < result)) }
+{
+    destination
+}

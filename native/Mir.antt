@@ -46,3 +46,6 @@ max_function = record {
       ⨾ return (copy 2)
       ⨾ skip;
 }
+
+abbrev pub witness : Function
+witness = max_function

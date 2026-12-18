@@ -1,0 +1,546 @@
+{
+  "case01.rt": {
+    "counts": {
+      "ambiguous": 0,
+      "impossible": 0,
+      "unconstrained": 0,
+      "violations": 0
+    },
+    "declared": "ensures { ((heat < 80) × (result ≡ fan)) ⊎ ((80 ≤ heat) × (result ≡ 255)) }",
+    "explicit_total": true,
+    "function": "cooling_mode",
+    "inferred": "ensures { ((heat < 80) × (result ≡ fan)) ⊎ ((80 ≤ heat) × (result ≡ 255)) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "845e9f971b2a198bd172ea0afc2cfccda5db072f34f869b8ffa1edb5362cd1a0",
+    "parameters": [
+      "heat",
+      "fan"
+    ],
+    "review": [
+      {
+        "kind": "confirm",
+        "samples": [
+          {
+            "inputs": [
+              0,
+              0
+            ],
+            "observed": 0
+          },
+          {
+            "inputs": [
+              0,
+              1
+            ],
+            "observed": 1
+          }
+        ]
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "514edbb8359aaa43fe306a723e1c1cbc8963458ffb2c658c315a20b3a0dd84d9",
+    "status": "exact",
+    "valid_simple_policies": []
+  },
+  "case02.rt": {
+    "counts": {
+      "ambiguous": 65280,
+      "impossible": 0,
+      "unconstrained": 0,
+      "violations": 0
+    },
+    "declared": "ensures { (result ≡ dry) ⊎ (result ≡ wet) }",
+    "explicit_total": true,
+    "function": "mix_channel",
+    "inferred": "ensures { ((0 < wet) × (result ≡ wet)) ⊎ ((wet ≤ 0) × (result ≡ dry)) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "cd7de5e8b36156545f96b9b7a96a906dca806bc69f5d7683ae5a48a6d4a3a387",
+    "parameters": [
+      "dry",
+      "wet"
+    ],
+    "review": [
+      {
+        "allowed_count": 2,
+        "allowed_examples": [
+          1,
+          2
+        ],
+        "inputs": [
+          1,
+          2
+        ],
+        "kind": "ambiguity",
+        "observed": 2,
+        "policies": {
+          "dry": 1,
+          "max(dry, wet)": 2,
+          "min(dry, wet)": 1,
+          "wet": 2
+        }
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "71d9f67787cf8efc49057521276d9b777176187936ec574521d426e102cded31",
+    "status": "flexible",
+    "valid_simple_policies": [
+      "dry",
+      "wet",
+      "min(dry, wet)",
+      "max(dry, wet)"
+    ]
+  },
+  "case03.rt": {
+    "counts": {
+      "ambiguous": 0,
+      "impossible": 256,
+      "unconstrained": 0,
+      "violations": 0
+    },
+    "declared": "ensures { (result ≡ destination) × ((result < source) ⊎ (source < result)) }",
+    "explicit_total": true,
+    "function": "handover",
+    "inferred": "ensures { result ≡ destination }",
+    "input_pairs": 65536,
+    "outputs_sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2",
+    "parameters": [
+      "source",
+      "destination"
+    ],
+    "review": [
+      {
+        "allowed_count": 0,
+        "allowed_examples": [],
+        "inputs": [
+          0,
+          0
+        ],
+        "kind": "impossible",
+        "observed": 0,
+        "policies": {}
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "9ea025dd11801968a2342a0deb88f8bd21cad8cadbb3ed24ccef7f4157d619e2",
+    "status": "conflict",
+    "valid_simple_policies": []
+  },
+  "case04.rt": {
+    "counts": {
+      "ambiguous": 0,
+      "impossible": 0,
+      "unconstrained": 0,
+      "violations": 255
+    },
+    "declared": "ensures { ((first ≡ 255) × (result ≡ last)) ⊎ ((first < 255) × (result ≡ first)) }",
+    "explicit_total": true,
+    "function": "reverse_code",
+    "inferred": "ensures { ((253 < first) × (result ≡ last)) ⊎ ((first ≤ 253) × (result ≡ first)) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "3a17b848bf4dc542e42a3f490a7aed0828678b88ceb8a6f9948f9d78a8e5e30e",
+    "parameters": [
+      "first",
+      "last"
+    ],
+    "review": [
+      {
+        "allowed_count": 1,
+        "allowed_examples": [
+          254
+        ],
+        "inputs": [
+          254,
+          0
+        ],
+        "kind": "violation",
+        "observed": 0,
+        "policies": {}
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "dae1698c4a6fe35bbc9b9967c646bf893fb650819c1432269dd3e1ca06502c68",
+    "status": "conflict",
+    "valid_simple_policies": []
+  },
+  "case05.rt": {
+    "counts": {
+      "ambiguous": 65536,
+      "impossible": 0,
+      "unconstrained": 65536,
+      "violations": 0
+    },
+    "declared": null,
+    "explicit_total": true,
+    "function": "display_band",
+    "inferred": "ensures { ((ceiling < reading) × (result ≡ 2)) ⊎ ((reading ≤ ceiling) × (((0 < reading) × (result ≡ 1)) ⊎ ((reading ≤ 0) × (result ≡ reading)))) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "dd6863412f79a582a6c48e7c38b0b7cc5fddecbc9643fa17a24f0436d65e4a2e",
+    "parameters": [
+      "reading",
+      "ceiling"
+    ],
+    "review": [
+      {
+        "allowed_count": 256,
+        "allowed_examples": [
+          0,
+          1,
+          2,
+          255
+        ],
+        "inputs": [
+          1,
+          2
+        ],
+        "kind": "ambiguity",
+        "observed": 1,
+        "policies": {
+          "0": 0,
+          "1": 1,
+          "255": 255,
+          "ceiling": 2,
+          "max(reading, ceiling)": 2,
+          "min(reading, ceiling)": 1,
+          "reading": 1
+        }
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "a69e81fdf55ed48539bf837ee9a763d6c93b1aeff3ba1cef2ce20af40f1142b9",
+    "status": "unspecified",
+    "valid_simple_policies": [
+      "reading",
+      "ceiling",
+      "min(reading, ceiling)",
+      "max(reading, ceiling)",
+      "0",
+      "1",
+      "255"
+    ]
+  },
+  "case06.rt": {
+    "counts": {
+      "ambiguous": 65280,
+      "impossible": 0,
+      "unconstrained": 2,
+      "violations": 0
+    },
+    "declared": "ensures { ((start ≤ result) × (result ≤ finish)) ⊎ ((finish ≤ result) × (result ≤ start)) }",
+    "explicit_total": true,
+    "function": "window_pick",
+    "inferred": "ensures { result ≡ start }",
+    "input_pairs": 65536,
+    "outputs_sha256": "173444ecfa293433329a333289983a665c481d913e9fd1c2778b55380ca4dd31",
+    "parameters": [
+      "start",
+      "finish"
+    ],
+    "review": [
+      {
+        "allowed_count": 3,
+        "allowed_examples": [
+          1,
+          3
+        ],
+        "inputs": [
+          1,
+          3
+        ],
+        "kind": "ambiguity",
+        "observed": 1,
+        "policies": {
+          "finish": 3,
+          "max(start, finish)": 3,
+          "min(start, finish)": 1,
+          "start": 1
+        }
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "e5bded11d07d1ac5864a6260471dbb54e90df98dd8f7bde95aeebaa5c06ba385",
+    "status": "flexible",
+    "valid_simple_policies": [
+      "start",
+      "finish",
+      "min(start, finish)",
+      "max(start, finish)"
+    ]
+  },
+  "case07.rt": {
+    "counts": {
+      "ambiguous": 0,
+      "impossible": 0,
+      "unconstrained": 0,
+      "violations": 0
+    },
+    "declared": "ensures { ((level ≤ limit) × (result ≡ 0)) ⊎ ((limit < level) × (result ≡ 1)) }",
+    "explicit_total": true,
+    "function": "alarm",
+    "inferred": "ensures { ((limit < level) × (result ≡ 1)) ⊎ ((level ≤ limit) × (result ≡ 0)) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "6ff65b9917a934918a23a1e99d938c94437c521a7cb05c9bbcfd0e74a3e2f4d2",
+    "parameters": [
+      "level",
+      "limit"
+    ],
+    "review": [
+      {
+        "kind": "confirm",
+        "samples": [
+          {
+            "inputs": [
+              0,
+              0
+            ],
+            "observed": 0
+          },
+          {
+            "inputs": [
+              1,
+              0
+            ],
+            "observed": 1
+          }
+        ]
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "a811c1c5982b2bc134fd5311e697f5992ae69253c720c5b253158435a96f20bc",
+    "status": "exact",
+    "valid_simple_policies": []
+  },
+  "case08.rt": {
+    "counts": {
+      "ambiguous": 256,
+      "impossible": 0,
+      "unconstrained": 256,
+      "violations": 0
+    },
+    "declared": "ensures { (tag ≡ 0) ⊎ (result ≡ payload) }",
+    "explicit_total": true,
+    "function": "stamp",
+    "inferred": "ensures { ((0 < tag) × (result ≡ payload)) ⊎ ((tag ≤ 0) × (result ≡ tag)) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "c374ab6f1122866fa4e08bc0e04166f9f6f102313af1d394a18336dbae760cb1",
+    "parameters": [
+      "tag",
+      "payload"
+    ],
+    "review": [
+      {
+        "allowed_count": 256,
+        "allowed_examples": [
+          0,
+          1
+        ],
+        "inputs": [
+          0,
+          1
+        ],
+        "kind": "ambiguity",
+        "observed": 0,
+        "policies": {
+          "payload": 1
+        }
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "4cef78ec9f5332e851ba289f3451e438d6793fc69f4219ee836fbdd1e40b2eb1",
+    "status": "flexible",
+    "valid_simple_policies": [
+      "payload"
+    ]
+  },
+  "case09.rt": {
+    "counts": {
+      "ambiguous": 32385,
+      "impossible": 32896,
+      "unconstrained": 0,
+      "violations": 0
+    },
+    "declared": "ensures { (tone < result) × (result ≤ fallback) }",
+    "explicit_total": true,
+    "function": "palette",
+    "inferred": "ensures { ((tone < fallback) × (result ≡ fallback)) ⊎ ((fallback ≤ tone) × (result ≡ 0)) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "db3665f0cccd28b3aa3954ed2ff62bff4286cfffebf3e817b86463f0e0bdcc2a",
+    "parameters": [
+      "tone",
+      "fallback"
+    ],
+    "review": [
+      {
+        "allowed_count": 0,
+        "allowed_examples": [],
+        "inputs": [
+          0,
+          0
+        ],
+        "kind": "impossible",
+        "observed": 0,
+        "policies": {}
+      },
+      {
+        "allowed_count": 3,
+        "allowed_examples": [
+          2,
+          4
+        ],
+        "inputs": [
+          1,
+          4
+        ],
+        "kind": "ambiguity",
+        "observed": 4,
+        "policies": {}
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "84246e48b567e3a5c91ded93fd9c5e8a9da33970426cd23bfda84d8120491d6c",
+    "status": "conflict",
+    "valid_simple_policies": []
+  },
+  "case10.rt": {
+    "counts": {
+      "ambiguous": 0,
+      "impossible": 0,
+      "unconstrained": 0,
+      "violations": 0
+    },
+    "declared": "ensures { ((key ≡ 0) × (result ≡ 0)) ⊎ ((0 < key) × (((latch ≡ 0) × (result ≡ 1)) ⊎ ((0 < latch) × (result ≡ 2)))) }",
+    "explicit_total": true,
+    "function": "door_state",
+    "inferred": "ensures { ((0 < key) × (((0 < latch) × (result ≡ 2)) ⊎ ((latch ≤ 0) × (result ≡ 1)))) ⊎ ((key ≤ 0) × (result ≡ key)) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "d022d9daae91392ed46ff3a277bd2c21619522fedf997fdb90d3b2c1688b5108",
+    "parameters": [
+      "key",
+      "latch"
+    ],
+    "review": [
+      {
+        "kind": "confirm",
+        "samples": [
+          {
+            "inputs": [
+              0,
+              0
+            ],
+            "observed": 0
+          },
+          {
+            "inputs": [
+              1,
+              0
+            ],
+            "observed": 1
+          }
+        ]
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "b94b1b96203067ff43fb9c560f0d436424eaf543306533f3d7c91ada5deb60f7",
+    "status": "exact",
+    "valid_simple_policies": []
+  },
+  "case11.rt": {
+    "counts": {
+      "ambiguous": 255,
+      "impossible": 0,
+      "unconstrained": 0,
+      "violations": 255
+    },
+    "declared": "ensures { ((code < 255) × (result ≡ code)) ⊎ ((code ≡ 255) × ((result ≡ 0) ⊎ (result ≡ port))) }",
+    "explicit_total": true,
+    "function": "route_marker",
+    "inferred": "ensures { ((code < 255) × (result ≡ code)) ⊎ ((255 ≤ code) × (result ≡ 1)) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "db8a80875b2305f5570d6041fa92552c90d54ad34924618e2a051041dba6c82b",
+    "parameters": [
+      "code",
+      "port"
+    ],
+    "review": [
+      {
+        "allowed_count": 1,
+        "allowed_examples": [
+          0
+        ],
+        "inputs": [
+          255,
+          0
+        ],
+        "kind": "violation",
+        "observed": 1,
+        "policies": {}
+      },
+      {
+        "allowed_count": 2,
+        "allowed_examples": [
+          0,
+          1
+        ],
+        "inputs": [
+          255,
+          1
+        ],
+        "kind": "ambiguity",
+        "observed": 1,
+        "policies": {}
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "c06fc871860e71f13772dd7aef547c4fca70784d273a0ec672ddc3bbec5d60dd",
+    "status": "conflict",
+    "valid_simple_policies": []
+  },
+  "case12.rt": {
+    "counts": {
+      "ambiguous": 254,
+      "impossible": 1,
+      "unconstrained": 0,
+      "violations": 0
+    },
+    "declared": "ensures { ((shade ≡ 0) ⊎ (result ≡ shade)) × ((0 < shade) ⊎ (result < background)) }",
+    "explicit_total": true,
+    "function": "idle_color",
+    "inferred": "ensures { ((shade < background) × (result ≡ shade)) ⊎ ((background ≤ shade) × (((0 < shade) × (result ≡ shade)) ⊎ ((shade ≤ 0) × (result ≡ 255)))) }",
+    "input_pairs": 65536,
+    "outputs_sha256": "9f07323d796a141e84838ca99ab05410330c54031540299e0d74aba85fc2bb53",
+    "parameters": [
+      "shade",
+      "background"
+    ],
+    "review": [
+      {
+        "allowed_count": 0,
+        "allowed_examples": [],
+        "inputs": [
+          0,
+          0
+        ],
+        "kind": "impossible",
+        "observed": 255,
+        "policies": {}
+      },
+      {
+        "allowed_count": 3,
+        "allowed_examples": [
+          0,
+          1
+        ],
+        "inputs": [
+          0,
+          3
+        ],
+        "kind": "ambiguity",
+        "observed": 0,
+        "policies": {}
+      }
+    ],
+    "scope": "Modeled byte returns only. Inferred behavior needs human review.",
+    "source_sha256": "8aa48ebe3d37c565d0f5ba8ac2168b7b66904bd23902e2a5cf91bb5abab3b156",
+    "status": "conflict",
+    "valid_simple_policies": []
+  }
+}
