@@ -1,0 +1,50 @@
+[
+  {
+    "id": "passes",
+    "brief": "A gym tracks visits used x and a visit cap y. The cap 0 means unlimited. Issue a pass while usage is below the cap or unlimited. Offer renewal exactly at a finite cap. Block entry above a finite cap. Return 2 for a pass, 1 for renewal, 0 for a block.",
+    "rule": "Return 2 if y is zero or exceeds x. Return 1 for a positive tie. Return 0 when y is positive and below x.",
+    "source": "fn passes(x: u8, y: u8) -> u8\nensures { (((y ≡ 0) ⊎ (x < y)) × (result ≡ 2)) ⊎ ((0 < y) × (((x ≡ y) × (result ≡ 1)) ⊎ ((y < x) × (result ≡ 0)))) }\n{\n    if y == 0 { 2 } else { if x < y { 2 } else { 0 } }\n}\n"
+  },
+  {
+    "id": "refill",
+    "brief": "A stockroom has x spare units and a machine can take y units. Take as many as possible, up to 30. If that would leave the stockroom empty, the operator may instead take none.",
+    "rule": "Permit the smallest of x, y and 30. Also permit 0 whenever y is at least x.",
+    "source": "fn refill(x: u8, y: u8) -> u8\nensures { ((((result ≤ x) × (result ≤ y)) × (result ≤ 30)) × (((result ≡ x) ⊎ (result ≡ y)) ⊎ (result ≡ 30))) ⊎ ((x ≤ y) × (result ≡ 0)) }\n{\n    if x < y { if x < 30 { x } else { 30 } } else { if y < 30 { y } else { 30 } }\n}\n"
+  },
+  {
+    "id": "archive",
+    "brief": "A recorder receives two readings x and y. Zero means missing. With neither reading, record 0. With just one, record it unchanged. With both, record the lower reading, capped at 200.",
+    "rule": "Replace any missing reading with the other one, leaving two zeros unchanged. Record the smallest of the resulting pair and 200.",
+    "source": "fn archive(x: u8, y: u8) -> u8\nensures { (((x ≡ 0) × (y ≡ 0)) × (result ≡ 0)) ⊎ (((((x ≡ 0) ⊎ (result ≤ x)) × ((y ≡ 0) ⊎ (result ≤ y))) × (result ≤ 200)) × (((0 < result) × (((result ≡ x) ⊎ (result ≡ y)) ⊎ (result ≡ 200))) × ((0 < x) ⊎ (0 < y)))) }\n{\n    if x == 0 { y } else { if y < x { y } else { x } }\n}\n"
+  },
+  {
+    "id": "retry",
+    "brief": "A service may wait at most x seconds before retrying. If x is zero retry immediately. Otherwise wait at least one second. If the client gives a positive preferred delay y, allow either the preferred delay clipped to the maximum or the maximum itself. With no preference (y = 0) allow every delay from one to the maximum.",
+    "rule": "Always allow x. Also allow a positive delay shorter than x when that delay equals y or y is zero.",
+    "source": "fn retry(x: u8, y: u8) -> u8\nensures { (result ≡ x) ⊎ (((0 < result) × (result < x)) × ((result ≡ y) ⊎ (y ≡ 0))) }\n{\n    x\n}\n"
+  },
+  {
+    "id": "studio",
+    "brief": "A studio receives a request for x minutes of recording and y minutes of cleanup. Reject if either duration exceeds 90 minutes, recording time is zero or cleanup exceeds recording time. Otherwise book a short session for at most 15 minutes of recording and a long session for more. Return 0 for rejection, 1 for short and 2 for long.",
+    "rule": "Return 0 if x is zero, x exceeds 90 or y exceeds x. Otherwise return 2 if x exceeds 15 and 1 if it does not.",
+    "source": "fn studio(x: u8, y: u8) -> u8\nensures { ((((x ≡ 0) ⊎ (90 < x)) ⊎ (x < y)) × (result ≡ 0)) ⊎ ((((0 < x) × (x ≤ 90)) × (y ≤ x)) × (((15 < x) × (result ≡ 2)) ⊎ ((x ≤ 15) × (result ≡ 1)))) }\n{\n    if x > 90 { 0 } else { if x <= 15 { 1 } else { 2 } }\n}\n"
+  },
+  {
+    "id": "channel",
+    "brief": "Two beacons report channels x and y. Code 255 means offline. With both online, the operator may select either reported channel. With one online, use its channel. With neither online, return 0. Channel 0 is real.",
+    "rule": "Allow any reported channel below 255. Also allow 0 whenever the reports agree.",
+    "source": "fn channel(x: u8, y: u8) -> u8\nensures { (((result ≡ x) ⊎ (result ≡ y)) × (result < 255)) ⊎ ((x ≡ y) × (result ≡ 0)) }\n{\n    if x == 255 { if y == 255 { 0 } else { y } } else { x }\n}\n"
+  },
+  {
+    "id": "bids",
+    "brief": "Two stores bid x and y credits for the last box. A bid qualifies at 20 or more. Return 0 if neither qualifies. The highest qualifying bid wins. Permit either winner on a qualifying tie. Return 1 for the first store or 2 for the second.",
+    "rule": "Allow 0 if both bids are below 20. Allow 1 if x reaches at least 20 and is no lower than y. Allow 2 if y reaches at least 20 and beats x, or if the bids tie above 20.",
+    "source": "fn bids(x: u8, y: u8) -> u8\nensures { (((x < 20) × (y < 20)) × (result ≡ 0)) ⊎ ((((20 ≤ x) × (y ≤ x)) × (result ≡ 1)) ⊎ ((((20 ≤ y) × (x < y)) ⊎ ((x ≡ y) × (20 < y))) × (result ≡ 2))) }\n{\n    if x <= y { if y >= 20 { 2 } else { 0 } } else { if x >= 20 { 1 } else { 0 } }\n}\n"
+  },
+  {
+    "id": "pump",
+    "brief": "The requested operating band for a pump runs from x to y inclusive. Permit every whole setting in that band from 12 through 60. Return 0 only when no such setting exists, including a reversed band.",
+    "rule": "Allow any setting between 12 and 60 inclusive that is at least x and at most y. Allow 0 if y is below 12, x exceeds 60 or x exceeds y.",
+    "source": "fn pump(x: u8, y: u8) -> u8\nensures { (((12 ≤ result) × (result ≤ 60)) × ((x ≤ result) × (result ≤ y))) ⊎ ((((y < 12) ⊎ (60 < x)) ⊎ (y < x)) × (result ≡ 0)) }\n{\n    if x < 12 { if y < 12 { 0 } else { 12 } } else { if x > 60 { 0 } else { x } }\n}\n"
+  }
+]

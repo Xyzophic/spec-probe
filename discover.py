@@ -73,6 +73,18 @@ def describe(report):
         detail = f"The current rule {allowed} {alt}." if report["declared"] else "No rule is written."
         print(f"\nAt the boundary, {name}({x}, {y}) returns {row['observed']}. "
               f"Should it return {alt} instead? {detail}")
+    if "tie_probes" in report:
+        print("\nEqual inputs near literals and byte endpoints")
+        for row in report["tie_probes"]:
+            x, y = row["inputs"]
+            count, examples = row["allowed_count"], row["allowed_examples"]
+            detail = f"{count} allowed result{'s' if count != 1 else ''}"
+            if examples:
+                numbers = ", ".join(map(str, examples))
+                detail += f" including {numbers}" if len(examples) < count else f" ({numbers})"
+            if not row["allowed_by_rule"]:
+                detail += " (observed result excluded)"
+            print(f"  {name}({x}, {y}) returns {row['observed']}. {detail}.")
     for row in report.get("expectations", []):
         x, y = row["inputs"]
         allowed = "allowed" if row["allowed_by_rule"] else "excluded"
@@ -85,6 +97,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("file", type=Path)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--probe-ties", action="store_true",
+                        help="show up to 12 equal-input examples near literals and byte endpoints")
     parser.add_argument("--expect", nargs=3, type=int, action="append", default=[],
                         metavar=("X", "Y", "Z"), help="require this example result, repeatable")
     parser.add_argument("--native", type=Path, metavar="CHECKOUT",
@@ -97,7 +111,7 @@ def main(argv=None):
             source = stream.read(4097)
         fn = rattle.read(source)
         candidate, report = _analyze(source, fn)
-        agreed = questions.enrich(fn, candidate, report, args.expect)
+        agreed = questions.enrich(fn, candidate, report, args.expect, probe_ties=args.probe_ties)
         if args.native:
             from discovery.prediction import render
             from native.prediction_check import check

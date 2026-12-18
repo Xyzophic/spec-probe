@@ -1,0 +1,176 @@
+{
+  "study": "spec-probe-blind-v1",
+  "model_sessions": 2,
+  "setup": "Two fresh sessions of the same model each received the six packet instruction lines inline with a file path. Each session read only the blank line and eight items for its form. The items matched the generator output byte for byte. Neither session received the key.",
+  "interpretation": "Both conditions reached the maximum score on eight synthetic items. These two sessions do not establish whether generated questions improve review.",
+  "cases_sha256": "7bac0a445ba8d1b5c14ab3ec7faafbc3630e47155579a83f1191afe1394ae502",
+  "key_sha256": "9bccee31410ab8ae8f06f5c4fd00ca947e85d045d689714cf2697780b68f7f60",
+  "packet_format": "UTF-8 stdout of python3 blind_review.py FORM including the final LF. The questions hash covers the same bytes after the six instruction lines and their line endings.",
+  "item_order": [
+    "passes",
+    "refill",
+    "archive",
+    "retry",
+    "studio",
+    "channel",
+    "bids",
+    "pump"
+  ],
+  "forms": {
+    "A": {
+      "packet_sha256": "49bfd241429c472afbaafd6367e7d6e481cef69a88b86538344fc14453e2a6fb",
+      "questions_sha256": "bae94b562bee2377673d7c9d9aaa40d4a8206a631f634ddae89f246e9ad19ec0",
+      "assisted_items": [
+        "passes",
+        "retry",
+        "channel",
+        "bids"
+      ],
+      "answers": [
+        "keep",
+        "change 31 31 0",
+        "change 0 201 201",
+        "keep",
+        "keep",
+        "change 1 1 0",
+        "change 20 20 2",
+        "keep"
+      ],
+      "scores": {
+        "plain": {
+          "total": 4,
+          "correct": 4,
+          "missed_changes": 0,
+          "unnecessary_changes": 0,
+          "valid_examples": 2
+        },
+        "assisted": {
+          "total": 4,
+          "correct": 4,
+          "missed_changes": 0,
+          "unnecessary_changes": 0,
+          "valid_examples": 2
+        }
+      }
+    },
+    "B": {
+      "packet_sha256": "064473c592598d6b1bf4bd6ca57a65d4d09e9e9389176b0dc4711e4e5f9a3da3",
+      "questions_sha256": "c7a58e79229d17a849f52e66cb49e277117cd8a22ed2b40a8886b6415bf93b3f",
+      "assisted_items": [
+        "refill",
+        "archive",
+        "studio",
+        "pump"
+      ],
+      "answers": [
+        "keep",
+        "change 31 31 0",
+        "change 0 201 200",
+        "keep",
+        "keep",
+        "change 1 1 0",
+        "change 20 20 2",
+        "keep"
+      ],
+      "scores": {
+        "plain": {
+          "total": 4,
+          "correct": 4,
+          "missed_changes": 0,
+          "unnecessary_changes": 0,
+          "valid_examples": 2
+        },
+        "assisted": {
+          "total": 4,
+          "correct": 4,
+          "missed_changes": 0,
+          "unnecessary_changes": 0,
+          "valid_examples": 2
+        }
+      }
+    }
+  },
+  "pooled_scores": {
+    "plain": {
+      "total": 8,
+      "correct": 8,
+      "missed_changes": 0,
+      "unnecessary_changes": 0,
+      "valid_examples": 4
+    },
+    "assisted": {
+      "total": 8,
+      "correct": 8,
+      "missed_changes": 0,
+      "unnecessary_changes": 0,
+      "valid_examples": 4
+    }
+  },
+  "question_coverage": {
+    "defective_rules": 4,
+    "exposed": 2,
+    "items": {
+      "refill": {
+        "form": "B",
+        "inputs": [
+          1,
+          2
+        ],
+        "allowed": [
+          0,
+          1
+        ],
+        "intended": [
+          0,
+          1
+        ],
+        "exposes_defect": false
+      },
+      "archive": {
+        "form": "B",
+        "inputs": [
+          0,
+          201
+        ],
+        "allowed": [
+          200
+        ],
+        "intended": [
+          201
+        ],
+        "exposes_defect": true
+      },
+      "channel": {
+        "form": "A",
+        "inputs": [
+          1,
+          2
+        ],
+        "allowed": [
+          1,
+          2
+        ],
+        "intended": [
+          1,
+          2
+        ],
+        "exposes_defect": false
+      },
+      "bids": {
+        "form": "A",
+        "inputs": [
+          20,
+          20
+        ],
+        "allowed": [
+          1
+        ],
+        "intended": [
+          1,
+          2
+        ],
+        "exposes_defect": true
+      }
+    }
+  }
+}

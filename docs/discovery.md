@@ -109,3 +109,13 @@ python3 run_discovery.py --native "$RATTLE"
 This repeats the [native checks](../native/README.md) behind the [recorded results](../results/discovery-native.json). Each case gets a fresh proof project. Both AnTT kernels check that the original bytes lower to the specific Rattle intermediate representation used by the proof. For each byte pair the reference machine has **at least one execution** returning the prediction with an empty event trace. A deliberately wrong prediction must fail in the first batch.
 
 A successful native check can establish a **counterexample** to the written rule. For compatible clauses it proves the prediction satisfies the translated rule for all byte pairs. For conflicts it proves the indicated contradiction or mismatch at a specific pair. Ambiguity proofs likewise cover a specific pair. The aggregate counts and alternative policies come from Python. The clause translation remains trusted. The proof leaves other executions, resource failures, termination guarantees, the production compiler and human intent open.
+
+## Ask about equal inputs
+
+When two observations agree, a cap or an offline marker can change what a rule permits. Use `--probe-ties` to inspect these examples alongside the first question.
+
+```sh
+python3 discover.py evaluation/cases/case07.rt --probe-ties
+```
+
+The extra list includes equal inputs at 0, 1, 254 and 255. The remaining slots go to byte literals from the body and clause, then their immediate neighbors, with up to 12 pairs total. The command reports the observed result, the number of legal answers and up to three examples. The flag is informational. It needs no answer key or brief.
