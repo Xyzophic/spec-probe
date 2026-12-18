@@ -6,6 +6,24 @@ Two averaging functions can both obey the rule “stay between the inputs” and
 
 Spec Probe finds concrete questions like this for reviewers. It works with small [Rattle](https://github.com/anthropics/rattle) functions, trusted standalone Rust functions and raw output tables from other languages. It compares behavior with a proposed rule, shows disagreements and lets a reviewer turn a decision into a repeatable check.
 
+**Spec Probe is fully open source under [MIT](LICENSE).** We develop the whole project in public, including the engine, adapters, integrations, tests and research results. Every project feature is free to run locally without an account, paid tier or hosted service. Your source code and review decisions can stay on your machine.
+
+## Check the scope of a change
+
+In a [synthetic discount example](demo/discount.rs), a team wants to add five percentage points for orders with at least 20 seats and a term of at least 12 months. Everyone else should keep the same discount. The proposal also changes orders for 19 seats, even though no discount exceeds the 20-point ceiling.
+
+Use Python 3.10+ and Rust to run this example from the repository root. The command compiles and runs the file with your privileges. Use trusted code and tools only.
+
+```sh
+python3 scan.py demo/discount.rs --rustc rustc --function before --against proposed \
+  --rule 'ensures { result ≤ 20 }' --require-conformance \
+  --require-change demo/discount-change.json
+```
+
+It exits 1 and shows the first of **244 unintended changes**. At 19 seats for 12 months, the discount goes from 5 to 10 instead of staying at 5. Replace `proposed` with `corrected` to see the check pass. The [change request](demo/discount-change.json) stays the same for both runs.
+
+[How to specify a change](docs/portable.md#check-a-requested-change) · [Regression tests](tests/test_change.py)
+
 ## Compare two Rust implementations
 
 This example compiles and runs the [bundled functions](evaluation/portable/rounding.rs). Use `--rustc` only with trusted files and tools. Both run with your privileges.

@@ -37,6 +37,32 @@ python3 scan.py --table distance.bin --rule 'ensures { (result ≤ x) ⊎ (resul
 
 Add `--against other.bin` to compare another table in the same order. The scanner can check byte count. It relies on the producer to preserve input order, purity and the meaning of each byte.
 
+## Check a requested change
+
+A rule like `ensures { result ≤ 20 }` constrains each version separately. To specify exactly what should change from one version to the next, pass `--require-change FILE` with `--against`. The first function or table is the baseline. The second is the candidate.
+
+The [discount request](../demo/discount-change.json) contains two inclusive input ranges and one signed difference.
+
+```json
+{
+  "x": [20, 255],
+  "y": [12, 255],
+  "delta": 5
+}
+```
+
+Inside both ranges the second result must equal the first plus five. Everywhere else the result must stay the same. Each endpoint must be an integer from 0 through 255. The difference must be a nonzero integer from −255 through 255. If the requested result would fall outside the byte range, the check reports it as impossible. Arithmetic never wraps or clamps.
+
+Run the [Rust demo](../README.md#check-the-scope-of-a-change) or supply [two recorded tables](#use-another-language) with `python3 scan.py --table old.bin --against new.bin --require-change demo/discount-change.json`. With `--json`, the `change` object includes counts and a first example of each failure. An unexpected change, missing change, wrong amount or impossible output causes exit 1. Invalid requests exit 2. Separate output rules and reviewer examples still apply to both versions.
+
+| Candidate in the synthetic demo | Required increases applied | Other pairs preserved | Failure | Exit |
+| --- | ---: | ---: | --- | ---: |
+| `proposed` | 57,584 | 7,708 | 244 unintended increases | 1 |
+| `corrected` | 57,584 | 7,952 | None | 0 |
+| `before` | 0 | 7,952 | 57,584 missing increases | 1 |
+
+The [checker](../discovery/change.py) compares observed outputs on all 65,536 input pairs, even when discovery cannot fit a compact formula. These counts describe input combinations in a synthetic example. They say nothing about the number of customers affected. The reviewer still has to decide whether the request is right and whether the baseline is trustworthy.
+
 ## What we ran
 
 We collected 589,824 observations across nine functions. The [runner](../run_portable.py) uses three functions from a locked Rust dependency, one isolated Rust function from AnTT and five Rust-compatible bodies from Rattle files. The last five were compiled as Rust with required constants extracted and Rattle contract lines omitted where present. The [manifest](../evaluation/portable/upstream.json) lists exact lines and hashes of whole files, assembled fragments and output tables.

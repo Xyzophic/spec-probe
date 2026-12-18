@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from discovery import portable, rust
+from discovery import change, portable, rust
 from discovery.model import SIZE
 from discovery.questions import check_examples, validate_examples
 from spec_probe import ALL, parse
@@ -24,6 +24,7 @@ def scan(args):
     allowed = parse(args.rule) if args.rule is not None else lambda x, y: ALL
     # Reject malformed or contradictory examples before running a compiler.
     validate_examples(args.expect)
+    requested = change.read(args.require_change) if args.require_change else None
 
     def review(data):
         row = portable.analyze(data, args.rule)
@@ -52,6 +53,8 @@ def scan(args):
     if args.against:
         report["second"] = review(second)
         report["comparison"] = portable.contrast(first, second, args.rule)
+        if requested is not None:
+            report["change"] = change.check(first, second, requested)
     return report
 
 
@@ -85,16 +88,30 @@ def describe(report):
         diff = report["comparison"]
         print(f"The outputs differ on {diff['different_pairs']:,} of 65,536 pairs.")
         if report["first"]["declared"] is None:
-            print("No written rule was supplied.")
+            print("No separate output rule was supplied." if "change" in report
+                  else "No written rule was supplied.")
         elif diff["both_conform"]:
             print("Both satisfy the supplied rule on all pairs.")
         else:
             a, b = diff["excluded_pairs"]
             print(f"The rule excludes the first answer on {a:,} pairs and the second on {b:,}.")
-        if diff["witness"]:
+        if diff["witness"] and "change" not in report:
             w = diff["witness"]
             x, y = w["inputs"]
             print(f"At ({x}, {y}), should {w['first']} and {w['second']} both be allowed?")
+
+    if "change" in report:
+        result = report["change"]
+        counts = result["counts"]
+        status = "PASS" if result["passed"] else "FAIL"
+        print(f"Requested change   {status}  {counts['applied']:,} changed as requested, "
+              f"{counts['preserved']:,} stayed unchanged as requested.")
+        labels = {"unexpected": "Unexpected changes", "missing": "Missing changes",
+                  "wrong_delta": "Wrong amounts", "out_of_range": "Impossible byte results"}
+        for kind, row in result["witnesses"].items():
+            x, y = row["inputs"]
+            print(f"{labels[kind]} ({counts[kind]:,}). At ({x}, {y}), "
+                  f"{row['before']} became {row['after']}. Expected {row['expected']}.")
 
 
 def main(argv=None):
@@ -108,11 +125,15 @@ def main(argv=None):
     parser.add_argument("--rule", help="review an independent ensures clause over x, y and result")
     parser.add_argument("--expect", metavar=("X", "Y", "Z"), nargs=3, action="append",
                         type=int, default=[], help="require this result for every function")
+    parser.add_argument("--require-change", type=Path, metavar="FILE",
+                        help="require the JSON delta inside its input ranges and no changes outside")
     parser.add_argument("--require-conformance", action="store_true")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     if args.require_conformance and args.rule is None:
         parser.error("--require-conformance needs --rule")
+    if args.require_change and not args.against:
+        parser.error("--require-change needs --against")
     if args.against == "":
         parser.error("Expected a second function name or table path")
     try:
@@ -126,6 +147,8 @@ def main(argv=None):
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
         describe(report)
+    if "change" in report and not report["change"]["passed"]:
+        return 1
     for key in ("first", "second"):
         if key in report:
             row = report[key]
