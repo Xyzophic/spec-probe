@@ -15,7 +15,11 @@ SP_ENV="$(mktemp -d)" && python3 -m venv "$SP_ENV" && . "$SP_ENV/bin/activate" &
 
 For integer models, also install `python -m pip install z3-solver==4.13.3.0` in the active environment. The byte example below works without Z3.
 
-In the same terminal, change to the root of the trusted project you want to review. Select **one** location or repeat for both. These commands stop if an existing `spec-probe` directory would be replaced.
+In the same terminal, change to the root of the trusted project you want to review. Copy the instructions manually or use the [optional skills.sh setup](#optional-setup-with-skillssh).
+
+### Manual setup
+
+Select **one** location or repeat for both. These commands stop if an existing `spec-probe` directory would be replaced.
 
 **Codex**
 
@@ -31,9 +35,25 @@ mkdir -p .claude/skills && mkdir .claude/skills/spec-probe &&
   cp "$SP_SOURCE/integrations/agents/spec-probe/SKILL.md" .claude/skills/spec-probe/
 ```
 
-Start the agent in the target project with the environment active. If it uses a different PATH, give it the absolute executable path printed by `command -v spec-probe`. The temporary environment is suitable for a first trial. For a permanent environment, follow the [install guide](../../docs/install.md).
+### Optional setup with skills.sh
+
+With Node.js 22.20+ and `npx`, use the [skills CLI](https://github.com/vercel-labs/skills) to fetch the agent instructions. You'll still need the Python command from the first step. The [CLI collects install telemetry](https://skills.sh/docs/cli) by default. Set `export DISABLE_TELEMETRY=1` to opt out.
+
+Check discovery without installing the skill. The list should include `spec-probe`.
+
+```sh
+npx skills@1.11.0 add Xyzophic/spec-probe --list
+```
+
+To install in the current project, use `codex` or replace it with `claude-code`. To use your reviewed checkout instead of the latest GitHub version, replace `Xyzophic/spec-probe` with `"$SP_SOURCE"` in both commands.
+
+```sh
+npx skills@1.11.0 add Xyzophic/spec-probe --skill spec-probe --project --agent codex
+```
 
 ## Try a review
+
+Start the agent in the target project with the environment active. If it uses a different PATH, give it the absolute executable path printed by `command -v spec-probe`. The temporary environment is suitable for a first trial. For a permanent environment, follow the [install guide](../../docs/install.md).
 
 Create a new file named `alarm.rt` in a test project. This example is intentionally wrong at equality.
 
@@ -70,6 +90,8 @@ The model differs at 18,446,744,073,709,551,615. The original keeps that value a
 
 ## Remove the integration
 
-Remove only the copied `spec-probe/SKILL.md` in the project directories you chose. Remove each now-empty `spec-probe` directory and the trial file if you created it. Run `deactivate` if you activated the trial environment. You can remove that temporary environment after confirming its location with `printf '%s\n' "$SP_ENV"`. No personal agent configuration is changed.
+For a manual setup, remove only the copied `spec-probe/SKILL.md` in the project directories you chose and each now-empty `spec-probe` directory. For skills.sh, run `npx skills@1.11.0 remove spec-probe --agent codex` from the project, substituting `claude-code` if appropriate.
+
+Remove the trial file if you created it. Run `deactivate` if you activated the trial environment. You can remove that temporary environment after confirming its location with `printf '%s\n' "$SP_ENV"`.
 
 See the [Codex instructions](https://developers.openai.com/codex/skills/) and [Claude Code instructions](https://code.claude.com/docs/en/skills) for project discovery and invocation.
