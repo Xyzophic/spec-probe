@@ -10,7 +10,7 @@ A service uses its local retry limit if positive, otherwise the global limit. Th
 
 Spec Probe finds concrete questions like this for reviewers. It works with small [Rattle](https://github.com/anthropics/rattle) functions, trusted standalone Rust functions and raw output tables from other languages. Its optional Z3 checker compares handwritten integer models up to 64 bits. Reviewers can turn a decision into a repeatable check.
 
-**Spec Probe is fully open source under [MIT](LICENSE).** We develop the whole project in public, including the engine, adapters, integrations, tests and research results. Every project feature is free to run locally without an account, paid tier or hosted service. Your source code and review decisions can stay on your machine.
+**Spec Probe is fully open source under [MIT](LICENSE).** We develop the whole project in public, including the engine, adapters, integrations, tests and research results. All checks run locally without an account, paid tier or hosted service. The public playground also offers an [optional first-check count](playground/hosted/README.md) after a comparison. Your source code and review decisions can stay on your machine.
 
 ## Choose a way to try it
 

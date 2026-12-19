@@ -19,7 +19,7 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="engine.js"></script><script defer src="cases.js"></script><script defer src="app.js"></script>
+<script defer src="engine.js"></script><script defer src="cases.js"></script><script defer src="first-check.js"></script><script defer src="app.js"></script>
 </head>
 <body>
 <div class="binding" aria-hidden="true"><b></b><b></b><b></b></div>
@@ -60,6 +60,17 @@
     <div class="strip"><span><i data-icon="shield"></i>Runs locally</span><span class="domain">x, y, result ∈ [0, 255]</span>
       <button id="share" class="quiet"><i data-icon="link"></i><span>Share challenge</span></button>
     </div>
+    <aside id="trial" hidden aria-label="Optional first check confirmation">
+      <div class="trial-copy">
+        <p id="trialNote"><strong>First time trying Spec Probe?</strong> Help us count the first 100 checks. Only a one-time confirmation is sent. Your rules and answers stay here.</p>
+        <p id="trialStatus" role="status"></p>
+        <a href="/progress" target="_blank" rel="noopener noreferrer">How we count</a>
+      </div>
+      <div id="trialChoices">
+        <button id="countTrial" type="button">Count my first check</button>
+        <button id="skipTrial" type="button">No thanks</button>
+      </div>
+    </aside>
   </section>
   <noscript>This playground needs JavaScript. The Python command line is also available on GitHub.</noscript>
   <section id="how" class="explain">
@@ -84,7 +95,7 @@
     <a class="github" href="https://github.com/Xyzophic/spec-probe/issues/new?template=challenge.md">Submit a challenge</a>
   </aside>
 </main>
-<footer><div class="wrap bar"><span>Spec Probe · MIT licensed</span><a href="https://github.com/Xyzophic/spec-probe/blob/main/docs/research.md">Research report</a><a href="https://github.com/Xyzophic/spec-probe/tree/main/playground">Source code</a></div></footer>
+<footer><div class="wrap bar"><span>Spec Probe · MIT licensed</span><a href="https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/progress">First checks</a><a href="https://github.com/Xyzophic/spec-probe/blob/main/docs/research.md">Research report</a><a href="https://github.com/Xyzophic/spec-probe/tree/main/playground">Source code</a></div></footer>
 <dialog id="prediction" aria-labelledby="predictionTitle">
   <div class="line"><h2 id="predictionTitle">Which inputs break the rule?</h2><button class="close" aria-label="Close prediction">×</button></div>
   <p><b>Intended behavior</b> <span id="predictionBrief"></span></p>

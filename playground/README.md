@@ -1,6 +1,6 @@
 # Spec Probe in your browser
 
-[Open the playground](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/) or open [index.html](index.html) from a downloaded checkout in a modern browser. The playground needs JavaScript with BigInt support. It has no build step, server dependency or analytics code.
+[Open the playground](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/) or open [index.html](index.html) from a downloaded checkout in a modern browser. The playground needs JavaScript with BigInt support. The checker runs locally without a build step, server or account. On the public site, visitors who finish a comparison can choose to [report a first check](hosted/README.md). The [progress page](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/progress) shows only the aggregate. Declining sends nothing.
 
 ## The challenge
 

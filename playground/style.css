@@ -251,3 +251,12 @@ button:disabled{cursor:default;opacity:.55}
   .controls{gap:8px}
   .strip .quiet,.strip{font-size:.75rem}
 }
+#trial{display:flex;align-items:center;gap:16px 40px;justify-content:space-between;padding:19px 0 3px;border-top:1px solid var(--line);font-size:.94rem}
+.trial-copy{max-width:635px}
+#trial a{text-decoration:underline;text-underline-offset:3px;font-size:.875rem;color:var(--muted)}
+#trialStatus:not(:empty){margin:.3rem 0}
+#trialChoices{display:flex;align-items:center;gap:12px 18px;flex-shrink:0;flex-wrap:wrap}
+#countTrial,#skipTrial{font-size:.9rem;min-height:42px}
+#countTrial{padding:8px 14px;border:1px solid currentColor;border-radius:3px;font-weight:700}
+#skipTrial{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){#trial{align-items:start;flex-direction:column}#trialChoices{width:100%}}

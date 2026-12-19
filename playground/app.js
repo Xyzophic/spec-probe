@@ -127,7 +127,7 @@
   ["draft","expected"].forEach(id=>{
     $(id).addEventListener("input",edit);
     $(id).addEventListener("keydown",e=>{
-      if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){e.preventDefault();result=null;run();}
+      if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){e.preventDefault();result=null;run(null,e.isTrusted);}
     });
   });
   $("undo").onclick=()=>{
@@ -184,7 +184,7 @@
     const guess=[$("gx").valueAsNumber,$("gy").valueAsNumber];
     if(!guess.every(x=>Number.isInteger(x)&&x>=0&&x<256))return;
     $("prediction").close();
-    run(guess);
+    run(guess,e.isTrusted);
   };
   function at(x,y) {
     const read=key=>ProbeEngine.values(ProbeEngine.parse(snapshot[key])(x,y));
@@ -214,7 +214,7 @@
     $("explore").onclick=explore;
     setRun(diff?"Try the intended rule":"Explore inputs",diff?"edit":"grid");
   }
-  function run(guess=null) {
+  function run(guess=null,manual=false) {
     if(busy)return;
     if(result&&result.changed===0){explore();return;}
     if(result&&result.changed) {
@@ -243,6 +243,7 @@
         snapshot={draft:$("draft").value,expected:$("expected").value};
         result=ProbeEngine.check(snapshot.draft,snapshot.expected);
         render(guess);
+        if(manual) globalThis.SpecTrial?.completed();
       }catch(e){
         clear();
         $("error").textContent=e.message;
@@ -250,7 +251,7 @@
       }finally{busy=false;}
     }));
   }
-  $("run").onclick=()=>run();
+  $("run").onclick=e=>run(null,e.isTrusted);
   const colors=["#edece2","#35736b","#bd4728","#493553"];
   document.querySelectorAll(".legend span").forEach((el,i)=>el.style.setProperty("--c",colors[i]));
   const grid=$("grid"),ctx=grid.getContext("2d");
