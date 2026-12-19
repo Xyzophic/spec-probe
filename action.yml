@@ -1,0 +1,22 @@
+name: Spec Probe
+description: Check a Rattle byte function or a bounded integer model against its written rules.
+inputs:
+  path:
+    description: Workspace-relative path to one .rt or .json file
+    required: true
+  require-unique:
+    description: Fail if the rule permits several outputs at any input
+    default: 'false'
+  require-stable-contract:
+    description: Reject added or removed legal outputs relative to prior_ensures in a JSON model
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Check the written rule
+      shell: bash
+      env:
+        SPEC_PROBE_PATH: ${{ inputs.path }}
+        SPEC_PROBE_UNIQUE: ${{ inputs.require-unique }}
+        SPEC_PROBE_STABLE: ${{ inputs.require-stable-contract }}
+      run: python3 -I "$GITHUB_ACTION_PATH/integrations/github/check.py"
