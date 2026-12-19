@@ -1,0 +1,20 @@
+name: Spec Probe
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: Xyzophic/spec-probe@a8d265e1992ecfda70f16450b6bf2e4609cb11b1
+        with:
+          path: contracts/alarm.rt
+          require-unique: 'true'

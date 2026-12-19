@@ -1,0 +1,5 @@
+fn alarm(level: u8, limit: u8) -> u8
+    ensures { ((level < limit) × (result ≡ 0)) ⊎ ((limit ≤ level) × (result ≡ 1)) }
+{
+    if level < limit { 0 } else { 1 }
+}
