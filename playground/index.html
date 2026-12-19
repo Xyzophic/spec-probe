@@ -3,25 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8faff">
+<meta name="theme-color" content="#f6f4eb">
 <meta name="description" content="Try five broken specifications. Compare every byte input against your intended rule, see counterexamples, and repair the mismatch locally.">
 <title>Spec Probe · Interactive specification checker</title>
+<link rel="canonical" href="https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spec Probe · Find the bugs your tests miss">
+<meta property="og:description" content="Three tests pass. Can you find an input they missed? Compare 65,536 pairs in your browser.">
+<meta property="og:url" content="https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/">
+<meta property="og:image" content="https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/proof.png">
+<meta property="og:image:alt" content="Spec Probe. Three sample tests pass. What about the other 65,533 pairs?">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="illustration.js"></script><script defer src="engine.js"></script><script defer src="cases.js"></script><script defer src="app.js"></script>
+<script defer src="engine.js"></script><script defer src="cases.js"></script><script defer src="app.js"></script>
 </head>
 <body>
+<div class="binding" aria-hidden="true"><b></b><b></b><b></b></div>
 <header><div class="wrap bar">
-  <a href="#playground" class="brand"><img src="mark.svg" alt="" width="38" height="38">Spec Probe</a>
+  <a href="#playground" class="brand"><img src="mark.svg" alt="" width="34" height="34">Spec Probe</a>
   <nav aria-label="Primary"><a href="#playground" class="active">Playground</a><a href="#how">How it works</a><a href="#integrations">Integrations</a></nav>
   <a class="github" href="https://github.com/Xyzophic/spec-probe"><svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.18.55-.39v-1.49c-2.23.47-2.7-.95-2.7-.95-.36-.94-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.22 1.88.87 2.34.66.07-.51.28-.86.51-1.06-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.6.82-2.15-.08-.2-.35-1.02.08-2.13 0 0 .67-.21 2.2.82A7.64 7.64 0 0 1 8 3.83a7.6 7.6 0 0 1 2 .27c1.52-1.03 2.19-.82 2.19-.82.43 1.11.16 1.93.08 2.13.51.55.82 1.28.82 2.15 0 3.07-1.87 3.74-3.66 3.94.29.25.54.73.54 1.48v2.22c0 .21.15.46.55.39A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
-</div></header>
+</div><div class="scale wrap" aria-hidden="true"></div></header>
 <main id="playground" class="wrap">
   <section class="hero" aria-labelledby="headline">
-    <div><h1 id="headline">Find the bugs<br>your <span>tests miss.</span></h1>
-    <p>A rule can pass every test and still allow the wrong result. Try an example or write your own rule to see what slips through.</p></div>
-    <div id="art" aria-hidden="true"></div>
+    <h1 id="headline">Find the bugs<br>your <em>tests miss.</em></h1>
+    <div class="intro">
+      <div class="index"><span id="sheetNumber">Challenge 01 / 05</span><span>8-bit inputs</span></div>
+      <p id="introText">Compare two rules on 65,536 input pairs and see where they disagree.</p>
+    </div>
   </section>
   <section aria-label="Interactive playground" id="lab">
     <div id="examples" aria-label="Choose an example" role="group"></div>
@@ -40,11 +53,12 @@
       </div>
       <div class="console">
         <div id="output" aria-live="polite"></div>
-        <button id="run" class="primary"><i data-icon="scan"></i><span>Find the hidden mistake</span></button>
+        <div class="controls"><button id="run" class="primary"><i data-icon="scan"></i><span>Check all 65,536 pairs</span></button>
+          <button class="quiet" id="guess">Guess first</button></div>
       </div>
     </div>
-    <div class="strip"><span><i data-icon="shield"></i>Runs locally in your browser</span><span><i data-icon="grid"></i>65,536 input pairs</span>
-      <button id="share" class="quiet"><i data-icon="link"></i><span>Copy example link</span></button>
+    <div class="strip"><span><i data-icon="shield"></i>Runs locally</span><span class="domain">x, y, result ∈ [0, 255]</span>
+      <button id="share" class="quiet"><i data-icon="link"></i><span>Share challenge</span></button>
     </div>
   </section>
   <noscript>This playground needs JavaScript. The Python command line is also available on GitHub.</noscript>
@@ -71,12 +85,37 @@
   </aside>
 </main>
 <footer><div class="wrap bar"><span>Spec Probe · MIT licensed</span><a href="https://github.com/Xyzophic/spec-probe/blob/main/docs/research.md">Research report</a><a href="https://github.com/Xyzophic/spec-probe/tree/main/playground">Source code</a></div></footer>
+<dialog id="prediction" aria-labelledby="predictionTitle">
+  <div class="line"><h2 id="predictionTitle">Which inputs break the rule?</h2><button class="close" aria-label="Close prediction">×</button></div>
+  <p><b>Intended behavior</b> <span id="predictionBrief"></span></p>
+  <p><b>Proposed rule</b> <span id="predictionDraft"></span></p>
+  <pre id="predictionCode"></pre>
+  <p>Where do they disagree? Enter two whole numbers from 0 to 255.</p>
+  <form id="predictForm">
+    <div class="coords"><label><span id="gxName">x</span><input id="gx" name="x" type="number" inputmode="numeric" min="0" max="255" required></label>
+      <label><span id="gyName">y</span><input id="gy" name="y" type="number" inputmode="numeric" min="0" max="255" required></label></div>
+    <button class="primary" type="submit">Check my prediction</button>
+  </form>
+</dialog>
+<dialog id="sharing" aria-labelledby="sharingTitle">
+  <div class="line"><h2 id="sharingTitle">Share the challenge</h2><button class="close" aria-label="Close sharing">×</button></div>
+  <p id="invite"></p>
+  <label class="label" for="permalink">Original example link</label>
+  <input id="permalink" readonly>
+  <textarea id="manualCopy" aria-label="Challenge and link" rows="4" readonly hidden></textarea>
+  <div class="controls">
+    <button id="copyInvite" class="primary"><i data-icon="link"></i>Copy challenge</button>
+    <button id="copyLink" class="quiet">Copy link only</button>
+  </div>
+  <p role="status" id="shareStatus">Your edits, guesses and results stay out of the link.</p>
+  <a class="handout" href="https://github.com/Xyzophic/spec-probe/blob/main/docs/retry-challenge.pdf"><i data-icon="download"></i>Printable retry exercise (PDF)</a>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="line"><h2 id="guideTitle">Rule syntax</h2><button class="close" aria-label="Close syntax guide">×</button></div>
   <p>Use <code>x</code>, <code>y</code> and <code>result</code> for whole numbers from 0 to 255. Wrap each side of a logical operator in parentheses.</p>
   <dl><dt>Equal to</dt><dd>== &nbsp;or&nbsp; ≡</dd><dt>Less than</dt><dd>&lt;</dd><dt>At most</dt><dd>&lt;= &nbsp;or&nbsp; ≤</dd><dt>AND</dt><dd>&amp;&amp; &nbsp;or&nbsp; ×</dd><dt>OR</dt><dd>|| &nbsp;or&nbsp; ⊎</dd><dt>Larger input</dt><dd>specs.larger x y</dd></dl>
   <p>For example, to allow either input, write</p><pre>(result == x) || (result == y)</pre>
-  <p>Use <code>ensures { … }</code> or just the expression. The limit is 1,000 characters and 160 tokens. No code is executed.</p>
+  <p>Use <code>ensures { … }</code> or just the expression. The limit is 1,000 characters and 160 tokens. The editor accepts only this rule language.</p>
 </dialog>
 <dialog id="details" aria-labelledby="resultTitle">
   <div class="line"><h2 id="resultTitle">Explore all inputs</h2><button class="close" aria-label="Close results">×</button></div>

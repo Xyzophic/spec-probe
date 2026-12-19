@@ -2,6 +2,8 @@
 
 Start with an alarm that should sound as soon as the measured level reaches the limit. The sample job checks every pair of bytes and fails when the implementation violates its written rule.
 
+Want to see a counterexample first? [Try the retry challenge](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry) in your browser. No setup required.
+
 ## Try the action
 
 1. Copy [alarm.rt](alarm.rt) to `contracts/alarm.rt` in the repository you want to check.

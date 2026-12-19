@@ -28,6 +28,32 @@ def run_engine(script, data=None):
 
 @unittest.skipUnless(NODE, "Browser engine tests require Node.js 18+")
 class PlaygroundTests(unittest.TestCase):
+    def test_challenge_promises_and_explanations(self):
+        run_engine("""
+            require('./playground/cases.js');
+            const cases = Object.fromEntries(ProbeCases.map(c => [c.slug, c]));
+            const retry = cases.retry;
+            const report = check(retry.draft, retry.expected);
+            assert.equal(report.total, 65536);
+            assert.equal(report.changed, 1);
+            assert.deepEqual(report.first, {x: 0, y: 0, actual: [0], expected: [3]});
+            // The sample tests pass, but each explanation names a different input.
+            const examples = {
+                retry: [[0, 0], [0], [3]],
+                withdrawal: [[100, 40], Array.from({length: 101}, (_, i) => i), [40]],
+                shipping: [[50, 50], [0, 1], [1]],
+                scores: [[18, 18], [], [0]],
+                expiry: [[12, 12], [1], [0]]
+            };
+            for (const [slug, [point, proposed, intended]] of Object.entries(examples)) {
+                const c = cases[slug];
+                assert.deepEqual(c.example, point);
+                assert.deepEqual(values(parse(c.draft)(...point)), proposed);
+                assert.deepEqual(values(parse(c.expected)(...point)), intended);
+                assert.ok(c.samples.every(([x,y]) => x !== point[0] || y !== point[1]));
+            }
+        """)
+
     def test_interactive_cases_are_live_regressions(self):
         run_engine("""
           require('./playground/cases.js');

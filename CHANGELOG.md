@@ -1,5 +1,11 @@
 # Spec Probe release notes
 
+## Playground and integrations · December 18, 2026
+
+- [Predict a failing input](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry), compare the rules over every pair of bytes, inspect a mismatch and try a repair. The five challenges include plain-language explanations. A custom editor accepts two rules.
+- Share a built-in challenge without sharing edits or results. A [printable exercise](docs/retry-challenge.pdf) opens the retry case by QR code.
+- Use the [agent instructions](integrations/agents), [MCP server](integrations/mcp) or [GitHub Action](integrations/github) from the repository. The packaged CLI remains at 0.1.0.
+
 ## 0.1.0 · December 18, 2026
 
 First packaged research release. [Install locally](docs/install.md) or run the Python scripts from a checkout.

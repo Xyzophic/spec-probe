@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/sitemap.xml

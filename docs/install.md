@@ -2,6 +2,8 @@
 
 The [repository](https://github.com/Xyzophic/spec-probe) includes the demos, benchmarks, tests and research results. The wheel installs the four review commands and the proof templates used by `discover --native`. Use a checkout to run the examples below. The standalone scripts work directly with Python 3.10 or newer.
 
+Want to see a counterexample first? [Try the retry challenge](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry) in your browser. No setup required.
+
 ## Install the prebuilt wheel
 
 The [0.1.0 release branch](https://github.com/Xyzophic/spec-probe/tree/releases/v0.1.0/dist) contains the wheel and its SHA-256 checksum. With a Python virtual environment active, run

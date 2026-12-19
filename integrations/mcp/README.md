@@ -2,6 +2,8 @@
 
 Ask Codex or Claude Code to check a small rule, Rattle function or proposed change. The client starts a local Python process and sends the text to check over standard input. This integration uses the [official Python SDK](https://pypi.org/project/mcp/1.29.0/).
 
+Want to see a counterexample first? [Try the retry challenge](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry) in your browser. No setup required.
+
 ## Set up the server
 
 Use a trusted checkout of this repository with Python 3.10 or newer. The server and tests live in the checkout. Run these commands from its root on macOS or Linux.

@@ -2,6 +2,8 @@
 
 The same [project instructions](spec-probe/SKILL.md) work in both clients. They guide an agent through a local CLI review and ask it to report a concrete input that distinguishes the rules. No agent server is required.
 
+Want to see a counterexample first? [Try the retry challenge](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry) in your browser. No setup required.
+
 ## Set up one project
 
 Start in a trusted checkout of [Spec Probe](https://github.com/Xyzophic/spec-probe) with Python 3.10+ on macOS or Linux. Review the instruction file before copying it. The commands below create a new, isolated environment and install the 0.1.0 wheel pinned by commit and SHA-256. If you already have the trusted command on PATH, set `SP_SOURCE="$PWD"` and skip the rest of this block.

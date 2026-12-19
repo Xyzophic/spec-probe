@@ -4,7 +4,9 @@
 
 [**Try the playground**](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/) · [Install 0.1.0](docs/install.md) · [Eight-week report](docs/research.md) · [Release notes](CHANGELOG.md)
 
-**Can you find the one input that breaks this rule?** A retry policy passes three sample tests. It gives the wrong answer on exactly one of 65,536 input pairs. [Try the retry challenge](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry) in your browser. Choose **Find the hidden mistake**, then **Explore** to inspect the inputs. No installation or account is needed.
+**[Three tests pass. Can you find the one failing pair out of 65,536?](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry)**
+
+A service uses its local retry limit if positive, otherwise the global limit. The requirement says to use three retries when both limits are zero. Choose **Guess first** to predict the missing case, or **Check all 65,536 pairs** to see it. The checker runs in your browser without an account or installation.
 
 Spec Probe finds concrete questions like this for reviewers. It works with small [Rattle](https://github.com/anthropics/rattle) functions, trusted standalone Rust functions and raw output tables from other languages. Its optional Z3 checker compares handwritten integer models up to 64 bits. Reviewers can turn a decision into a repeatable check.
 
@@ -15,6 +17,7 @@ Spec Probe finds concrete questions like this for reviewers. It works with small
 | Goal | Start here |
 | --- | --- |
 | Try five examples or edit two rules in the browser | [Playground guide](playground/README.md) · [Custom editor](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#custom) |
+| Run a five-minute code review exercise | [Printable challenge with QR code](docs/retry-challenge.pdf) · [Facilitator notes](playground/README.md#use-it-in-a-code-review-or-class) |
 | Ask a coding agent to review a change | [Codex and Claude Code](integrations/agents/README.md) |
 | Call the checker as a local tool from an MCP client | [MCP server](integrations/mcp/README.md) |
 | Check a pull request | [GitHub Action](integrations/github/README.md) |
@@ -166,4 +169,4 @@ We especially welcome real examples where more than one answer should stay valid
 
 ## License
 
-[MIT](LICENSE). The browser fonts include their own [Inter](playground/fonts/inter-OFL.txt) and [DM Mono](playground/fonts/dm-mono-OFL.txt) licenses.
+[MIT](LICENSE). The browser fonts include their own [Inter](playground/fonts/inter-OFL.txt), [DM Mono](playground/fonts/dm-mono-OFL.txt) and [Lora](playground/fonts/lora-OFL.txt) licenses.
