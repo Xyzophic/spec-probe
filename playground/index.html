@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8faff">
+<meta name="description" content="Try five broken specifications. Compare every byte input against your intended rule, see counterexamples, and repair the mismatch locally.">
+<title>Spec Probe · Interactive specification checker</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="illustration.js"></script><script defer src="engine.js"></script><script defer src="cases.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="#playground" class="brand"><img src="mark.svg" alt="" width="38" height="38">Spec Probe</a>
+  <nav aria-label="Primary"><a href="#playground" class="active">Playground</a><a href="#how">How it works</a><a href="#integrations">Integrations</a></nav>
+  <a class="github" href="https://github.com/Xyzophic/spec-probe"><svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.18.55-.39v-1.49c-2.23.47-2.7-.95-2.7-.95-.36-.94-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.22 1.88.87 2.34.66.07-.51.28-.86.51-1.06-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.6.82-2.15-.08-.2-.35-1.02.08-2.13 0 0 .67-.21 2.2.82A7.64 7.64 0 0 1 8 3.83a7.6 7.6 0 0 1 2 .27c1.52-1.03 2.19-.82 2.19-.82.43 1.11.16 1.93.08 2.13.51.55.82 1.28.82 2.15 0 3.07-1.87 3.74-3.66 3.94.29.25.54.73.54 1.48v2.22c0 .21.15.46.55.39A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</div></header>
+<main id="playground" class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <div><h1 id="headline">Find the bugs<br>your <span>tests miss.</span></h1>
+    <p>A rule can pass every test and still allow the wrong result. Try an example or write your own rule to see what slips through.</p></div>
+    <div id="art" aria-hidden="true"></div>
+  </section>
+  <section aria-label="Interactive playground" id="lab">
+    <div id="examples" aria-label="Choose an example" role="group"></div>
+    <div class="bench">
+      <div class="edit">
+        <div class="line"><h2 id="title"></h2><button id="reset" class="quiet" title="Restore original example"><i data-icon="reset"></i>Reset</button></div>
+        <p id="brief"></p>
+        <div class="line label"><label for="draft">Proposed rule</label><button id="syntax" class="quiet"><i data-icon="info"></i>Syntax</button></div>
+        <textarea spellcheck="false" id="draft" maxlength="1000" rows="2" aria-describedby="vars" autocapitalize="off"></textarea>
+        <div id="vars"></div>
+        <details id="reference"><summary>Intended rule</summary><label for="expected" class="sr">Intended rule</label>
+          <textarea spellcheck="false" id="expected" maxlength="1000" rows="3" autocapitalize="off"></textarea>
+        </details>
+        <button id="undo" class="quiet" hidden><i data-icon="reset"></i>Restore previous draft</button>
+        <p id="error" role="alert" hidden></p>
+      </div>
+      <div class="console">
+        <div id="output" aria-live="polite"></div>
+        <button id="run" class="primary"><i data-icon="scan"></i><span>Find the hidden mistake</span></button>
+      </div>
+    </div>
+    <div class="strip"><span><i data-icon="shield"></i>Runs locally in your browser</span><span><i data-icon="grid"></i>65,536 input pairs</span>
+      <button id="share" class="quiet"><i data-icon="link"></i><span>Copy example link</span></button>
+    </div>
+  </section>
+  <noscript>This playground needs JavaScript. The Python command line is also available on GitHub.</noscript>
+  <section id="how" class="explain">
+    <h2>How it works</h2>
+    <div class="steps">
+      <article><i data-icon="edit"></i><h3>Describe what’s allowed</h3><p>Compare a proposed rule to the behavior you intend. Both describe legal results for two inputs, each a whole number from 0 to 255.</p></article>
+      <article><i data-icon="scan"></i><h3>Check every pair</h3><p>For each of the 65,536 pairs, Spec Probe compares both sets of allowed results. A single extra or missing answer is enough to expose a difference.</p></article>
+      <article><i data-icon="check"></i><h3>Try a repair</h3><p>Inspect a counterexample, edit the rule and check again. Even a perfect match only means the two written rules agree within this range.</p></article>
+    </div>
+  </section>
+  <section id="integrations" class="explain"><h2>Use Spec Probe in your workflow</h2>
+    <p>Run the open-source tools locally. The command line also checks Rust functions, Rattle contracts and integer models up to 64 bits.</p>
+    <div class="links">
+      <a href="https://github.com/Xyzophic/spec-probe/blob/main/docs/install.md"><i data-icon="terminal"></i>CLI setup</a>
+      <a href="https://github.com/Xyzophic/spec-probe/tree/main/integrations/agents"><i data-icon="bot"></i>Codex &amp; Claude Code</a>
+      <a href="https://github.com/Xyzophic/spec-probe/tree/main/integrations/mcp"><i data-icon="plug"></i>MCP server</a>
+      <a href="https://github.com/Xyzophic/spec-probe/tree/main/integrations/github"><i data-icon="branch"></i>GitHub Action</a>
+    </div>
+  </section>
+  <aside id="challenge">
+    <div><h2>Can you stump Spec Probe?</h2><p>Share a small, made-up rule and the result you expected. Keep private code and data out of public reports.</p></div>
+    <a class="github" href="https://github.com/Xyzophic/spec-probe/issues/new?template=challenge.md">Submit a challenge</a>
+  </aside>
+</main>
+<footer><div class="wrap bar"><span>Spec Probe · MIT licensed</span><a href="https://github.com/Xyzophic/spec-probe/blob/main/docs/research.md">Research report</a><a href="https://github.com/Xyzophic/spec-probe/tree/main/playground">Source code</a></div></footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="line"><h2 id="guideTitle">Rule syntax</h2><button class="close" aria-label="Close syntax guide">×</button></div>
+  <p>Use <code>x</code>, <code>y</code> and <code>result</code> for whole numbers from 0 to 255. Wrap each side of a logical operator in parentheses.</p>
+  <dl><dt>Equal to</dt><dd>== &nbsp;or&nbsp; ≡</dd><dt>Less than</dt><dd>&lt;</dd><dt>At most</dt><dd>&lt;= &nbsp;or&nbsp; ≤</dd><dt>AND</dt><dd>&amp;&amp; &nbsp;or&nbsp; ×</dd><dt>OR</dt><dd>|| &nbsp;or&nbsp; ⊎</dd><dt>Larger input</dt><dd>specs.larger x y</dd></dl>
+  <p>For example, to allow either input, write</p><pre>(result == x) || (result == y)</pre>
+  <p>Use <code>ensures { … }</code> or just the expression. The limit is 1,000 characters and 160 tokens. No code is executed.</p>
+</dialog>
+<dialog id="details" aria-labelledby="resultTitle">
+  <div class="line"><h2 id="resultTitle">Explore all inputs</h2><button class="close" aria-label="Close results">×</button></div>
+  <p id="stats"></p>
+  <div class="report">
+    <div><canvas id="grid" width="256" height="256" aria-label="Map of pairs. Use the input fields to inspect each coordinate."></canvas>
+      <div class="legend"><span>Match</span><span>Extra</span><span>Missing</span><span>Both</span></div></div>
+    <section><p>Select a point or enter whole numbers from 0 to 255.</p>
+      <div class="coords"><label>x<input type="number" min="0" max="255" id="x"></label><label>y<input type="number" min="0" max="255" id="y"></label></div>
+      <div id="answer" aria-live="polite"></div>
+      <button class="github" id="next">Next mismatch</button>
+    </section>
+  </div>
+  <div class="actions"><button id="save" class="quiet"><i data-icon="download"></i>Save report</button><button class="github" id="repair">Use intended rule</button></div>
+</dialog>
+</body></html>
