@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Build with Python 3.10+, reportlab, Inkscape, fontconfig and Liberation fonts.
+"""Build with Python 3.10+, reportlab, fontconfig and Liberation fonts.
 
 From the repository root, run python3 docs/handout/build.py.
 An optional --verify flag decodes the rendered QR with pdftoppm, Pillow and zxing-cpp.
@@ -15,7 +15,6 @@ from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.graphics.shapes import Drawing
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import letter
-from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase.pdfmetrics import registerFont
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
@@ -29,7 +28,7 @@ W, H = letter
 L, R = 44, W - 44
 
 
-def build(tmp):
+def build():
     for family, style in (("Serif", "Regular"), ("Serif", "Italic"), ("Sans", "Regular"), ("Sans", "Bold")):
         target = f"Liberation {family}:style={style}"
         path = subprocess.check_output(["fc-match", target, "-f", "%{file}"], text=True)
@@ -45,9 +44,6 @@ def build(tmp):
         "((0 < x) × (result ≡ x)) ⊎ ((x ≡ 0) × (((0 < y) × (result ≡ y)) ⊎ ((y ≡ 0) × (result ≡ 3))))"
     ):
         raise ValueError("Check the printed policy and number of sample rows.")
-    image = tmp / "instrument.png"
-    subprocess.run(["inkscape", WEB / "instrument.svg", "--export-width=820",
-                    f"--export-filename={image}"], check=True)
     c = Canvas(str(PDF), pagesize=letter, invariant=1, pageCompression=1)
     c.setTitle("One pair in 65,536 | Spec Probe")
     c.setCreator("Spec Probe")
@@ -68,7 +64,7 @@ def build(tmp):
     def label(x, y, line, color=GRAY, align="left"):
         text(x, y, line, 10, "Courier-Bold", color, align)
 
-    # Registration mark and the engraved instrument from the browser edition.
+    # Registration mark from the browser edition.
     c.setLineWidth(1)
     c.setStrokeColor(INK)
     c.circle(54, H - 42, 7)
@@ -83,14 +79,17 @@ def build(tmp):
     text(71, 47, "Spec Probe", 16, "Sans-Bold")
     label(R, 46, "TEST DESIGN    /    RETRY POLICY", align="right")
     rule(60, color=INK, weight=1)
-    c.saveState()
-    c.translate(375, H - 161)
-    c.rotate(8)
-    c.drawImage(ImageReader(str(image)), 0, 0, width=191, height=191 * 236 / 540, mask="auto")
-    c.setStrokeColor(RED)
-    c.setLineWidth(1.1)
-    c.ellipse(32, 46, 56, 60)
-    c.restoreState()
+
+    # The two independent choices give 256 × 256 possible inputs.
+    side = 397
+    label(side, 87, "INPUT COUNTS")
+    rule(94, side)
+    for y, name in ((110, "Local choices"), (127, "Global choices")):
+        text(side, y, name, 11)
+        text(R, y, "256", 11, "Courier", align="right")
+    rule(135, side)
+    text(side, 153, "Input pairs", 11, "Sans-Bold")
+    text(R, 153, "65,536", 12, "Courier-Bold", RED, "right")
 
     text(L, 108, "One pair in 65,536", 40, "Serif-Regular")
     c.setStrokeColor(RED)
@@ -152,12 +151,12 @@ def build(tmp):
 
 
 if __name__ == "__main__":
-    with TemporaryDirectory() as directory:
-        temp = Path(directory)
-        build(temp)
-        if "--verify" in sys.argv:
-            import zxingcpp
-            from PIL import Image
+    build()
+    if "--verify" in sys.argv:
+        import zxingcpp
+        from PIL import Image
+        with TemporaryDirectory() as directory:
+            temp = Path(directory)
             for dpi in (120, 300):
                 subprocess.run(["pdftoppm", "-r", str(dpi), "-singlefile", "-png",
                                 PDF, temp / "page"], check=True)
@@ -165,4 +164,4 @@ if __name__ == "__main__":
                     code = zxingcpp.read_barcode(page)
                     if not code or code.text != URL:
                         raise ValueError(f"Could not decode the retry challenge at {dpi} dpi")
-        print(PDF)
+    print(PDF)
