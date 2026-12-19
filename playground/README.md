@@ -1,0 +1,47 @@
+# Spec Probe in your browser
+
+[Open the playground](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/) or open [index.html](index.html) from a downloaded checkout in a modern browser. The playground needs JavaScript with BigInt support. It has no build step, server dependency or analytics code.
+
+## The challenge
+
+Can you find the one input pair that breaks the [retry policy](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry) before running the check? The three sample tests pass. Predict the result, then choose **Find the hidden mistake**. Use **Explore** to inspect an input, see the two sets of legal outputs or save a JSON report. **Try the intended rule** copies the intended rule over the draft and compares them again. **Restore previous draft** brings your earlier version back.
+
+| Example | What to look for |
+| --- | --- |
+| [Withdrawal limit](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#withdrawal) | Can the machine pay more than the available balance? |
+| [Free shipping](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#shipping) | Can two orders at the threshold get different treatment? |
+| [Tied scores](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#scores) | Does every pair of scores have a legal result? |
+| [Pass expiry](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#expiry) | What happens at the exact cutoff? |
+| [Retry default](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry) | Is a positive default always used when needed? |
+
+## Bring a rule
+
+In the [custom editor](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#custom), try these two expressions. The first allows any result at least as large as both inputs.
+
+```text
+(x <= result) && (y <= result)
+```
+
+The second requires the exact maximum.
+
+```text
+result == specs.larger x y
+```
+
+At (3, 5) the first rule permits 6 while the second requires 5. Choose **Syntax** for all supported operators. Both inputs and each result are whole numbers from 0 to 255. A match means the two rules describe identical sets within that domain. Both can still be wrong about the intended behavior.
+
+The editor keeps drafts in memory while this tab stays open. Reloading resets them. **Copy example link** shares only the built-in example. Downloaded reports include your edited rules and the first mismatch, when present. Review the file before sharing it.
+
+[Submit a challenge](https://github.com/Xyzophic/spec-probe/issues/new?template=challenge.md) if the tool misses a case. Use a synthetic example. GitHub issues are public.
+
+## Reproduce the checks
+
+The sample tests check whether both rules allow the supplied answer. A passing sample can leave additional, unintended answers open. [engine.js](engine.js) compares all 256 potential outputs as a bit set for each of the 65,536 input pairs. It interprets only the supported grammar. The five built-in examples are taken from [the original 20](../examples.json).
+
+Run from the repository root with Python 3.10+ and Node.js 18+.
+
+```sh
+python3 -m unittest discover -s tests -p test_playground.py -v
+```
+
+The tests compare the browser engine with Python for all 20 examples, check complete mismatch maps on five cases and verify that the interactive samples pass while their chosen counterexamples expose real mismatches. Fonts are bundled locally under their respective [Inter](fonts/inter-OFL.txt) and [DM Mono](fonts/dm-mono-OFL.txt) Open Font Licenses.

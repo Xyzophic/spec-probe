@@ -2,15 +2,27 @@
 
 **Catch changes that pass the written rules but break the intended behavior.**
 
-[Install 0.1.0](docs/install.md) · [Eight-week report](docs/research.md) · [Release notes](CHANGELOG.md)
+[**Try the playground**](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/) · [Install 0.1.0](docs/install.md) · [Eight-week report](docs/research.md) · [Release notes](CHANGELOG.md)
 
-Two averaging functions can both obey the rule “stay between the inputs” and still disagree half the time. For 254 and 255, one returns 254 and the other 255. Should both answers be legal?
+**Can you find the one input that breaks this rule?** A retry policy passes three sample tests. It gives the wrong answer on exactly one of 65,536 input pairs. [Try the retry challenge](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#retry) in your browser. Choose **Find the hidden mistake**, then **Explore** to inspect the inputs. No installation or account is needed.
 
 Spec Probe finds concrete questions like this for reviewers. It works with small [Rattle](https://github.com/anthropics/rattle) functions, trusted standalone Rust functions and raw output tables from other languages. Its optional Z3 checker compares handwritten integer models up to 64 bits. Reviewers can turn a decision into a repeatable check.
 
 **Spec Probe is fully open source under [MIT](LICENSE).** We develop the whole project in public, including the engine, adapters, integrations, tests and research results. Every project feature is free to run locally without an account, paid tier or hosted service. Your source code and review decisions can stay on your machine.
 
-## Try it in a minute
+## Choose a way to try it
+
+| Goal | Start here |
+| --- | --- |
+| Try five examples or edit two rules in the browser | [Playground guide](playground/README.md) · [Custom editor](https://spec-probe.ofdlubgxtombtzzr.chatgpt.site/#custom) |
+| Ask a coding agent to review a change | [Codex and Claude Code](integrations/agents/README.md) |
+| Call the checker as a local tool from an MCP client | [MCP server](integrations/mcp/README.md) |
+| Check a pull request | [GitHub Action](integrations/github/README.md) |
+| Share a small case that surprised you | [Submit a challenge](https://github.com/Xyzophic/spec-probe/issues/new?template=challenge.md) |
+
+The integrations are available in this checkout. The 0.1.0 wheel contains the CLI. The browser version checks discrete rules over two bytes. The larger-domain solver runs separately on your machine.
+
+## Try the CLI in a minute
 
 From the repository root, use Python 3.10+ to try an example with no dependencies.
 
@@ -154,4 +166,4 @@ We especially welcome real examples where more than one answer should stay valid
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). The browser fonts include their own [Inter](playground/fonts/inter-OFL.txt) and [DM Mono](playground/fonts/dm-mono-OFL.txt) licenses.
